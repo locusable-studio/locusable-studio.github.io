@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#62538a">
   <title>ADMH — All-Day-Memory Harness for Android</title>
-  <meta name="description" content="ADMH (All-Day-Memory Harness) transcribes conversations in the background on Android. Browse topics, review daily summaries, and find saved notes and tasks.">
+  <meta name="description" content="Download ADMH for Android. Transcribe conversations on your device, revisit topics and daily summaries, and ask about details you saved.">
   <link rel="canonical" href="https://locusable.com/admh/">
   <link rel="icon" href="/favicon.ico?v=10" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=10">
@@ -13,13 +13,13 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=10">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:title" content="ADMH — All-Day-Memory Harness for Android">
-  <meta property="og:description" content="ADMH (All-Day-Memory Harness) transcribes conversations in the background on Android. Browse topics, review daily summaries, and find saved notes and tasks.">
+  <meta property="og:description" content="Download ADMH for Android. Transcribe conversations on your device, revisit topics and daily summaries, and ask about details you saved.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://locusable.com/admh/">
   <meta property="og:image" content="https://locusable.com/assets/admh/icon-192.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="ADMH — All-Day-Memory Harness for Android">
-  <meta name="twitter:description" content="ADMH (All-Day-Memory Harness) transcribes conversations in the background on Android. Browse topics, review daily summaries, and find saved notes and tasks.">
+  <meta name="twitter:description" content="Download ADMH for Android. Transcribe conversations on your device, revisit topics and daily summaries, and ask about details you saved.">
   <link rel="stylesheet" href="/assets/site.css?v=254">
 </head>
 <body>
@@ -38,25 +38,19 @@
     <main id="main-content" tabindex="-1">
       <section class="product-hero" aria-labelledby="product-title">
         <img class="product-hero__icon" src="/assets/admh/icon-192.png" width="84" height="84" alt="ADMH app icon">
-        <p class="platforms">Android</p>
+        <p class="platforms">Android 11 or later (ARM64)</p>
         <h1 class="product-title" id="product-title"><em>ADMH</em></h1>
-        <p class="unit__subhead">ADMH stands for All-Day-Memory Harness, a memory app for Android. Turn on All-day memory to continuously transcribe conversations in the background, then revisit what was said by topic or day.</p>
+        <p class="unit__subhead">All-Day-Memory Harness helps you find what was said, decided, or saved. Turn on All-day memory to transcribe conversations in the background, then revisit them by topic or day, or ask about them in chat.</p>
         <div class="unit__links">
-          <span>Coming soon</span>
+          <a href="https://github.com/locusable-studio/ADMH/releases/latest">Download APK on GitHub</a>
+          <a href="https://github.com/locusable-studio/ADMH">View source</a>
         </div>
-        <p class="preview-label">All-day memory</p>
-        <div class="unit__media unit__media--phones" role="region" tabindex="0" aria-label="All-day memory">
-          <figure><img src="/assets/admh/02-memory-timeline.png" width="540" height="1200" alt="Memory timeline grouped by topic"></figure>
-          <figure><img src="/assets/admh/03-memory-topic.png" width="540" height="1200" alt="Memory topic summary and original conversation"></figure>
-          <figure><img src="/assets/admh/04-original-transcript.png" width="540" height="1200" alt="Original conversation transcripts"></figure>
-          <figure><img src="/assets/admh/05-daily-memory.png" width="540" height="1200" alt="Previous day’s memory timeline and summary card"></figure>
-          <figure><img src="/assets/admh/06-daily-summary.png" width="540" height="1200" alt="Daily summary with follow-ups and highlights"></figure>
-        </div>
-        <p class="preview-label">Recollections and assistant</p>
-        <div class="unit__media unit__media--phones" role="region" tabindex="0" aria-label="Recollections and assistant">
-          <figure><img loading="lazy" src="/assets/admh/07-recollections.png" width="540" height="1200" alt="Recollections with notes and tasks"></figure>
-          <figure><img loading="lazy" src="/assets/admh/08-recollections-search.png" width="540" height="1200" alt="Searching Recollections for Kyoto"></figure>
-          <figure><img loading="lazy" src="/assets/admh/01-assistant.png" width="540" height="1200" alt="Asking the assistant about a conversation"></figure>
+        <p class="preview-label">Memory, Recollections, and chat with sample data</p>
+        <div class="unit__media unit__media--phones" role="region" tabindex="0" aria-label="Screenshots of Memory, Recollections, and chat">
+          <figure><img src="/assets/admh/memory-topics.png" width="720" height="1600" alt="Memory timeline with grouped topics and summaries"></figure>
+          <figure><img src="/assets/admh/memory-original.png" width="720" height="1600" alt="Original transcript with timestamps and the enrolled speaker marked Me"></figure>
+          <figure><img src="/assets/admh/recollections.png" width="720" height="1600" alt="Recollection cards for an expense, a screening, and an item location"></figure>
+          <figure><img src="/assets/admh/home.png" width="720" height="1600" alt="Home chat answering questions about a screening and a projector adapter"></figure>
         </div>
       </section>
 
@@ -64,55 +58,64 @@
         <section class="unit" aria-labelledby="capture-title">
           <div class="unit__copy unit__copy--solo">
             <h2 class="product-title unit__title" id="capture-title">Capture conversations</h2>
-            <p class="unit__subhead">With All-day memory on, ADMH transcribes speech while you use other apps. Each segment includes a timestamp so you can find when a decision was made.</p>
+            <p class="unit__subhead">With All-day memory on, ADMH detects speech and transcribes it on your device while you use other apps. Transcripts have timestamps. Optionally enroll your voice to mark your own speech.</p>
           </div>
         </section>
 
         <section class="unit" aria-labelledby="topics-title">
           <div class="unit__copy unit__copy--solo">
             <h2 class="product-title unit__title" id="topics-title">Browse by topic</h2>
-            <p class="unit__subhead">ADMH groups related exchanges into topics and gives each topic a title and summary. Open a topic to read the original transcript, or switch to Original to browse the day’s transcript, newest first.</p>
+            <p class="unit__subhead">ADMH groups related exchanges into topics and gives them titles and summaries. Open a topic to read the original transcript, or switch to Original to browse the selected day’s timestamped transcript.</p>
           </div>
         </section>
 
         <section class="unit" aria-labelledby="daily-title">
           <div class="unit__copy unit__copy--solo">
             <h2 class="product-title unit__title" id="daily-title">Review a completed day</h2>
-            <p class="unit__subhead">For completed days, ADMH summarizes decisions and follow-ups. Highlights include time ranges so you can locate the relevant conversation.</p>
+            <p class="unit__subhead">Daily summaries draw on transcripts to help you review decisions, follow-ups, and highlights. Time ranges help you find the relevant conversation.</p>
           </div>
         </section>
 
         <section class="unit" aria-labelledby="recollections-title">
           <div class="unit__copy unit__copy--solo">
             <h2 class="product-title unit__title" id="recollections-title">Keep the details you’ll need</h2>
-            <p class="unit__subhead">ADMH can pull notes, tasks, item locations, income and expenses, and measurements from conversations into Recollections cards. Search for a detail, review a task, or set a reminder.</p>
+            <p class="unit__subhead">ADMH can pull notes, tasks, item locations, income and expenses, and measurements from conversations into Recollections cards. Search your cards or set a reminder on a task.</p>
           </div>
         </section>
 
         <section class="unit" aria-labelledby="assistant-title">
           <div class="unit__copy unit__copy--solo">
-            <h2 class="product-title unit__title" id="assistant-title">Ask about something you remember</h2>
-            <p class="unit__subhead">Ask what you agreed to or where you put an item. The assistant can search your transcripts, topics, and saved cards for the answer.</p>
+            <h2 class="product-title unit__title" id="assistant-title">Ask about past conversations</h2>
+            <p class="unit__subhead">Ask what you agreed to, where you put an item, or what you discussed first on a particular day. Chat can search transcripts, topics, cards, and earlier chats, and can find the first or last entry in a time range.</p>
+          </div>
+        </section>
+
+        <section class="unit" aria-labelledby="approval-title">
+          <div class="unit__copy unit__copy--solo">
+            <h2 class="product-title unit__title" id="approval-title">Review changes before they happen</h2>
+            <p class="unit__subhead">Ask chat to save a note, set a reminder, or update a topic. By default, ADMH asks you to approve changes before applying them.</p>
           </div>
         </section>
       </div>
 
       <section class="product-faq" aria-labelledby="faq-title">
         <h2 class="product-title unit__title" id="faq-title">FAQ</h2>
-        <h3>What do I need to run ADMH?</h3>
-        <p>You’ll need a 64-bit ARM device running Android 11 or later. Setup requires Android permissions, local model downloads, and an AI provider that supports the OpenAI Responses API with function calling.</p>
+        <h3>How do I install ADMH?</h3>
+        <p>On an ARM64 device running Android 11 or later, download the APK from the Assets section of the latest GitHub release and open it. Android may ask you to allow installation from the app that opened the file.</p>
+        <h3>What does setup require?</h3>
+        <p>Grant microphone and All files access, allow unrestricted battery use, and download the local speech, embedding, and speaker recognition models. Then configure and verify a model provider that supports the OpenAI Responses API with function calling. Enrolling your voice is optional.</p>
+        <h3>How do I update?</h3>
+        <p>After setup, official builds can check GitHub for updates when you open the app. You can also check in <strong>Settings → About</strong>. ADMH verifies the APK before opening Android’s installer, and you confirm the install. If an earlier official build doesn’t find the update, install the latest APK without uninstalling the app first.</p>
         <h3>Where is my data processed?</h3>
-        <p>ADMH runs speech transcription, speaker recognition, and search indexing on your device, where it also stores your memory database. For chat and background AI tasks such as summarization, ADMH sends relevant text to the model provider you configure.</p>
-        <h3>What’s the difference between Topics and Original?</h3>
-        <p>Topics shows summaries of related exchanges. Original shows the timestamped transcript with the wording and context.</p>
+        <p>Microphone audio is processed on your device. ADMH stores the memory database and search index locally. For chat and background tasks such as summarization, ADMH sends relevant text, not microphone audio, to the provider you configure.</p>
         <h3>What can I search?</h3>
-        <p>Use search to find a transcript, topic, or Recollections card on the selected day. Ask the assistant to look across past conversations, saved cards, or earlier chats.</p>
+        <p>In Memory, search the selected day’s topics in Overview or transcripts in Original. You can also search your Recollections cards or ask chat to look across days, saved cards, and earlier chats.</p>
       </section>
     </main>
 
     <footer class="footer">
       <div class="footer__inner">
-        <span class="footer__legal">Copyright © 2026 Locusable Studio. All rights reserved. <span class="footer__updated">Last updated November 19, 2026</span></span>
+        <span class="footer__legal">Copyright © 2026 Locusable Studio. All rights reserved. <span class="footer__updated">Last updated December 8, 2026</span></span>
         <div class="footer__links">
           <a href="/admh/privacy/">Privacy Policy</a>
         </div>

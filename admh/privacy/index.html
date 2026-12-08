@@ -38,24 +38,27 @@
     <div class="doc-layout">
       <main id="main-content" tabindex="-1" class="prose">
         <h1>Privacy Policy</h1>
-        <p class="prose-meta">ADMH · Locusable Studio · Effective November 19, 2026</p>
+        <p class="prose-meta">ADMH · Locusable Studio · Effective December 8, 2026</p>
 
-        <p>This policy describes how ADMH (All-Day-Memory Harness) handles microphone audio, memories, and requests to the AI provider you configure.</p>
+        <p>This policy describes how ADMH (All-Day-Memory Harness) handles microphone audio, memories, and requests to external services.</p>
 
         <h2>Microphone and on-device processing</h2>
-        <p>When you enable All-day memory, ADMH uses the microphone to capture speech in the background. Speech transcription, speaker recognition, and search embeddings run on your device. Pending audio, memories, and downloaded models are stored on your device.</p>
+        <p>When you enable All-day memory, ADMH uses the microphone to capture speech in the background. Speech detection, transcription, speaker matching, and search indexing run on your device. Voice enrollment is optional. Only record conversations you have permission to record.</p>
+
+        <h2>Storage on your device</h2>
+        <p>The shared <code>ADMH/</code> folder holds the memory database, downloaded models, and pending or retained recordings. Files in this folder can remain after uninstalling the app. ADMH keeps provider settings and API credentials separately in app-private storage, encrypted with a key managed by Android Keystore.</p>
 
         <h2>Your AI provider</h2>
-        <p>ADMH sends relevant text to your configured AI provider for chat and background tasks such as topic grouping and daily summaries. Depending on the task, that text can include conversation transcripts, saved memories, and messages. Your provider handles these requests under its own privacy policy. ADMH stores your provider credentials privately on the device, encrypted with Android Keystore.</p>
+        <p>ADMH sends relevant text, not microphone audio, to your configured AI provider for chat and background tasks such as grouping topics, extracting recollections, and writing daily summaries. Depending on the task, this can include transcript excerpts, saved cards, chat history, or saved preferences. Your provider handles these requests under its own privacy policy.</p>
 
-        <h2>Model downloads</h2>
-        <p>ADMH connects to third-party model hosts to download the files used for local processing. Those services handle download requests under their own privacy policies.</p>
+        <h2>Model downloads and app updates</h2>
+        <p>ADMH connects to third-party model hosts to download files for local processing. After setup, official builds contact GitHub to check for updates when you open the app or check manually. The APK downloads only after you choose to download it. These services handle requests under their own privacy policies.</p>
       </main>
     </div>
 
     <footer class="footer">
       <div class="footer__inner">
-        <span class="footer__legal">Copyright © 2026 Locusable Studio. All rights reserved. <span class="footer__updated">Last updated November 19, 2026</span></span>
+        <span class="footer__legal">Copyright © 2026 Locusable Studio. All rights reserved. <span class="footer__updated">Last updated December 8, 2026</span></span>
         <div class="footer__links">
         </div>
       </div>

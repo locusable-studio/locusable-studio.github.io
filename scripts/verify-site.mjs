@@ -83,11 +83,11 @@ const pageMeta = {
 const lastUpdatedByPage = {
   "here-button/index.html": "October 20, 2026",
   "here-button/privacy/index.html": "October 20, 2026",
-  "index.html": "November 27, 2026",
+  "index.html": "December 8, 2026",
   "ginkgo/index.html": "November 27, 2026",
-  "admh/index.html": "November 19, 2026",
-  "admh/privacy/index.html": "November 19, 2026",
-  "about/index.html": "November 19, 2026",
+  "admh/index.html": "December 8, 2026",
+  "admh/privacy/index.html": "December 8, 2026",
+  "about/index.html": "December 8, 2026",
   "archive/index.html": "October 15, 2026",
   "here-wallpaper/index.html": "September 24, 2026",
   "here-wallpaper/privacy/index.html": "August 23, 2026",
@@ -438,7 +438,7 @@ if (!home.includes("what’s already on the screen")) {
 for (const line of [
   "Map wallpapers for places you care about.",
   "Calendar, reminders, RSS, and plugins on your Mac’s screen edge.",
-  "All-Day-Memory Harness is an Android app that transcribes conversations in the background and helps you find what was said.",
+  "All-Day-Memory Harness transcribes conversations on Android so you can revisit topics, find saved details, and ask what was said.",
   "An e-ink launcher for the first-generation Xiaomi MiReader (Android 8.1).",
 ]) {
   if (!home.includes(line)) fail(`FAIL index.html: missing product card line (${line})`);
@@ -467,8 +467,16 @@ if (!home.includes('<p class="product-aka">Formerly Sidefy</p>') || !home.includ
 if (!about.includes('<a href="/admh/">ADMH</a>')) {
   fail("FAIL about/index.html: missing ADMH product link");
 }
-if (!htmlByPage["admh/index.html"].includes('<a href="/admh/privacy/">Privacy Policy</a>')) {
+const admh = htmlByPage["admh/index.html"];
+if (!admh.includes('<a href="/admh/privacy/">Privacy Policy</a>')) {
   fail("FAIL admh/index.html: missing Privacy Policy link");
+}
+const admhHero = admh.match(/<section class="product-hero"[\s\S]*?<\/section>/)?.[0] || "";
+if (!admhHero.includes('href="https://github.com/locusable-studio/ADMH/releases/latest"')) {
+  fail("FAIL admh/index.html: download should point to the stable latest release URL");
+}
+if (/coming soon/i.test(admh) || /href="\/admh\/"[^\n]*coming soon/i.test(about)) {
+  fail("FAIL ADMH: released app should not be marked Coming soon");
 }
 if (!about.includes('href="/here-nunc/"') || !about.includes("formerly Sidefy")) {
   fail("FAIL about/index.html: Nunc should be named with formerly Sidefy");
