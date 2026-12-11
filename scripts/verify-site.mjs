@@ -92,7 +92,7 @@ const lastUpdatedByPage = {
   "here-button/index.html": "December 11, 2026",
   "here-button/privacy/index.html": "October 20, 2026",
   "index.html": "December 11, 2026",
-  "ginkgo/index.html": "November 27, 2026",
+  "ginkgo/index.html": "December 11, 2026",
   "admh/index.html": "December 11, 2026",
   "admh/privacy/index.html": "December 8, 2026",
   "about/index.html": "December 11, 2026",
