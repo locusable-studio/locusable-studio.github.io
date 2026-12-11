@@ -179,6 +179,8 @@ main,
   max-width: 520px;
   margin: 8px 0 36px;
   color: var(--muted);
+  font-size: 16px;
+  text-wrap: balance;
 }
 
 .product {
@@ -230,6 +232,7 @@ main,
 
 .product__links a {
   color: var(--link);
+  font-size: 14px;
   text-underline-offset: 2px;
 }
 

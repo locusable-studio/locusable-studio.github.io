@@ -3,6 +3,15 @@ import path from "node:path";
 
 const root = process.cwd();
 
+const archivedProducts = [
+  ["here-button", "Here Button"],
+  ["here-island", "Here Island"],
+  ["nextto", "NextTo"],
+  ["here-trmnl", "Here TRMNL"],
+  ["here-links", "Here Links"],
+  ["here-hackerba", "Here HackerBa"],
+];
+
 const pages = [
   "here-button/index.html",
   "here-button/privacy/index.html",
@@ -49,9 +58,9 @@ const canonicalByPage = {
 
 const pageMeta = {
   "index.html": {
-    title: "Locusable Studio — Tools for what’s already on the screen",
+    title: "Locusable Studio — Native apps for the things you come back to",
     description:
-      "Native tools for Mac, iPhone, iPad, and Android, from screen-edge utilities and map wallpapers to an all-day memory assistant.",
+      "Independent studio building native apps for Mac, iPhone, iPad, and Android: conversation search, a Mac screen-edge toolkit, and map wallpapers.",
   },
   "about/index.html": {
     title: "About Locusable Studio",
@@ -74,21 +83,20 @@ const pageMeta = {
       "A place you care about as wallpaper — lock screen on iPhone and iPad, live under the icons on Mac.",
   },
   "nextto/index.html": {
-    title: "NextTo — Vote on missing tools, we ship the release",
-    description:
-      "A board for missing tools. Votes decide what we build next. When it’s ready, download the release on the site.",
+    title: "NextTo — An experiment in building tools by vote",
+    description: "An experiment in choosing what to build by voting on missing tools.",
   },
 };
 
 const lastUpdatedByPage = {
-  "here-button/index.html": "October 20, 2026",
+  "here-button/index.html": "December 11, 2026",
   "here-button/privacy/index.html": "October 20, 2026",
-  "index.html": "December 8, 2026",
+  "index.html": "December 11, 2026",
   "ginkgo/index.html": "November 27, 2026",
-  "admh/index.html": "December 8, 2026",
+  "admh/index.html": "December 11, 2026",
   "admh/privacy/index.html": "December 8, 2026",
-  "about/index.html": "December 8, 2026",
-  "archive/index.html": "October 15, 2026",
+  "about/index.html": "December 11, 2026",
+  "archive/index.html": "December 11, 2026",
   "here-wallpaper/index.html": "September 24, 2026",
   "here-wallpaper/privacy/index.html": "August 23, 2026",
   "here-links/index.html": "September 9, 2026",
@@ -99,10 +107,10 @@ const lastUpdatedByPage = {
   "here-island/privacy/index.html": "August 28, 2026",
   "here-hackerba/index.html": "September 9, 2026",
   "here-trmnl/index.html": "September 9, 2026",
-  "nextto/index.html": "September 20, 2026",
+  "nextto/index.html": "December 11, 2026",
 };
 
-const cssVersion = "254";
+const cssVersion = "255";
 const jsVersion = "71";
 
 const must = [
@@ -161,9 +169,9 @@ const productFaqs = {
     "Does Here TRMNL collect personal data?",
   ],
   "nextto/index.html": [
-    "Is NextTo free?",
-    "What do I need to run it?",
-    "Does NextTo collect personal data?",
+    "Was NextTo free to use?",
+    "How did voting work?",
+    "What data did NextTo collect?",
   ],
 };
 
@@ -265,11 +273,6 @@ for (const page of pages) {
       if (!exists(local)) fail(`FAIL ${page}: missing local destination ${url}`);
     }
   }
-  if ((page === "nextto/index.html" || /^here-(links|trmnl|hackerba|island)\/index.html$/.test(page)) &&
-      !html.includes('class="status-note"')) {
-    fail(`FAIL ${page}: archived product needs a visible status`);
-  }
-
   for (const [needle, label] of must) {
     if (!html.includes(needle)) fail(`FAIL ${page}: missing ${label} (${needle})`);
   }
@@ -431,23 +434,33 @@ for (const needle of [
 }
 
 if (!home.includes('href="/about/"')) fail("FAIL index.html: missing About link");
-if (!home.includes('class="catalog__lead"')) fail("FAIL index.html: missing studio hook lead");
-if (!home.includes("what’s already on the screen")) {
-  fail("FAIL index.html: studio hook should use already-on-the-screen idea");
+if (!home.includes("<h1>Native apps for the things you come back to.</h1>")) {
+  fail("FAIL index.html: missing studio headline");
+}
+if (!home.includes('<p class="catalog__lead">We make the little tools we wish our devices came with.</p>')) {
+  fail("FAIL index.html: missing the one-sentence studio lead");
 }
 for (const line of [
-  "Map wallpapers for places you care about.",
-  "Calendar, reminders, RSS, and plugins on your Mac’s screen edge.",
-  "All-Day-Memory Harness transcribes conversations on Android so you can revisit topics, find saved details, and ask what was said.",
-  "An e-ink launcher for the first-generation Xiaomi MiReader (Android 8.1).",
+  "Turn a favorite neighborhood, coastline, or hometown into a map wallpaper.",
+  "On Mac, glance at your calendar, reminders, and RSS without switching windows.",
+  "ADMH transcribes conversations on your Android device.",
+  "An e-ink launcher built for the original Xiaomi MiReader.",
 ]) {
   if (!home.includes(line)) fail(`FAIL index.html: missing product card line (${line})`);
 }
-for (const href of ["/admh/", "/here-wallpaper/", "/here-nunc/", "/ginkgo/", "/archive/"]) {
-  if (!home.includes(`href="${href}"`)) fail(`FAIL index.html: missing href ${href}`);
+for (const [href, label] of [
+  ["/admh/", "Explore ADMH"],
+  ["/here-wallpaper/", "Explore Here Wallpaper"],
+  ["/here-nunc/", "Explore Nunc"],
+  ["/ginkgo/", "Explore Ginkgo"],
+  ["/archive/", "Archive"],
+]) {
+  if (!home.includes(`<a href="${href}">${label}</a>`)) {
+    fail(`FAIL index.html: missing ${label} link to ${href}`);
+  }
 }
 if (home.includes("HereButton_latest.dmg") || home.includes(">Download</a>")) {
-  fail("FAIL index.html: catalog cards should link to More Information, not Download");
+  fail("FAIL index.html: catalog cards should link to product pages, not Download");
 }
 if (home.includes('href="/here-button/"') || home.includes('href="/here-island/"') || home.includes('href="/here-links/"') || home.includes('href="/here-hackerba/"') || home.includes('href="/here-trmnl/"') || home.includes('href="/nextto/"')) {
   fail("FAIL index.html: archived and unreleased products do not belong on the released page");
@@ -457,9 +470,6 @@ if ((home.match(/class="product"/g) || []).length !== 4) {
 }
 if (home.match(/<article class="product" data-app="([^"]+)">/)?.[1] !== "admh") {
   fail("FAIL index.html: ADMH should be the first product");
-}
-if (!home.includes("More Information")) {
-  fail("FAIL index.html: More Information links should remain");
 }
 if (!home.includes('<p class="product-aka">Formerly Sidefy</p>') || !home.includes("<em>Nunc</em>")) {
   fail("FAIL index.html: Nunc card should keep the title and Formerly Sidefy aka");
@@ -472,8 +482,12 @@ if (!admh.includes('<a href="/admh/privacy/">Privacy Policy</a>')) {
   fail("FAIL admh/index.html: missing Privacy Policy link");
 }
 const admhHero = admh.match(/<section class="product-hero"[\s\S]*?<\/section>/)?.[0] || "";
-if (!admhHero.includes('href="https://github.com/locusable-studio/ADMH/releases/latest"')) {
+const admhDownloadIndex = admhHero.indexOf('href="https://github.com/locusable-studio/ADMH/releases/latest"');
+if (admhDownloadIndex < 0) {
   fail("FAIL admh/index.html: download should point to the stable latest release URL");
+}
+if (!admhHero.slice(0, admhDownloadIndex).includes("Setup requires a compatible AI provider, which receives relevant text—not audio—")) {
+  fail("FAIL admh/index.html: explain the provider requirement before the download link");
 }
 if (/coming soon/i.test(admh) || /href="\/admh\/"[^\n]*coming soon/i.test(about)) {
   fail("FAIL ADMH: released app should not be marked Coming soon");
@@ -481,8 +495,8 @@ if (/coming soon/i.test(admh) || /href="\/admh\/"[^\n]*coming soon/i.test(about)
 if (!about.includes('href="/here-nunc/"') || !about.includes("formerly Sidefy")) {
   fail("FAIL about/index.html: Nunc should be named with formerly Sidefy");
 }
-if (!about.includes('href="/here-button/"') || !about.includes("Here Button")) {
-  fail("FAIL about/index.html: Here Button should be listed with the other shipped apps");
+if (!about.includes('past projects, including <a href="/here-button/">Here Button</a>, in the <a href="/archive/">Archive</a>')) {
+  fail("FAIL about/index.html: list Here Button as an archived project");
 }
 if (!home.includes('<html lang="en" data-app="studio">')) {
   fail("FAIL index.html: homepage should use data-app=studio for brand gold");
@@ -509,13 +523,19 @@ if (!about.includes('data-app="studio"')) {
 if (!archive.includes('<html lang="en" data-app="studio">')) {
   fail("FAIL archive/index.html: Archive should use data-app=studio for brand gold");
 }
-if (!archive.includes('href="/nextto/"') || !archive.includes('href="/here-trmnl/"') || !archive.includes('href="/here-links/"') || !archive.includes('href="/here-hackerba/"')) {
-  fail("FAIL archive/index.html: product assignment is incorrect");
+for (const [slug, title] of archivedProducts) {
+  const page = `${slug}/index.html`;
+  if (!archive.includes(`<a href="/${slug}/">Explore ${title}</a>`)) {
+    fail(`FAIL archive/index.html: missing Explore ${title} link`);
+  }
+  if (!htmlByPage[page]?.includes('<p class="status-note"><strong>No longer maintained.</strong> This page describes the last available version.</p>')) {
+    fail(`FAIL ${page}: missing shared archive status notice`);
+  }
 }
-if ((archive.match(/class="product"/g) || []).length !== 6) {
-  fail("FAIL archive/index.html: expected 6 product rows");
+if ((archive.match(/class="product"/g) || []).length !== archivedProducts.length) {
+  fail(`FAIL archive/index.html: expected ${archivedProducts.length} product rows`);
 }
-if (!archive.includes("Vote on missing tools. We build and publish the release.")) {
+if (!archive.includes(pageMeta["nextto/index.html"].description)) {
   fail("FAIL archive/index.html: missing NextTo product card line");
 }
 for (const [app, title] of [
@@ -711,7 +731,7 @@ if (!siteCss.includes("--link: var(--accent-ink, var(--accent));")) {
   fail("FAIL assets/site.css: links should follow the page accent");
 }
 if (!siteCss.includes(".product__links a") || !siteCss.includes("color: var(--link);")) {
-  fail("FAIL assets/site.css: catalog More Information links should follow the product accent");
+  fail("FAIL assets/site.css: catalog links should follow the product accent");
 }
 if (siteCss.includes("#075fbb") || siteCss.includes("#72b7ff")) {
   fail("FAIL assets/site.css: leftover global blue link color");
@@ -727,8 +747,8 @@ if (!hereButton.includes('class="platforms">Mac</p>')) {
 const hereButtonCard = (archive.match(/<article class="product"[^>]*>[\s\S]*?<\/article>/g) || [])
   .find((card) => card.includes('href="/here-button/"')) || "";
 if (!hereButtonCard.includes("Keep buttons from your Mac apps in a floating panel.") ||
-    !hereButtonCard.includes('<span>Mac</span> · <a href="/here-button/">More Information</a>')) {
-  fail("FAIL archive/index.html: Here Button card should include its description, platform, and More Information link");
+    !hereButtonCard.includes('<span>Mac</span> · <a href="/here-button/">Explore Here Button</a>')) {
+  fail("FAIL archive/index.html: Here Button card should include its description, platform, and product link");
 }
 if (!hereButton.includes("HereButton_latest.dmg") || !hereButton.includes("View on GitHub")) {
   fail("FAIL here-button/index.html: Download and View on GitHub should stay on the product page");
@@ -1031,7 +1051,10 @@ if (!nextto.includes('href="https://nextto.locusable.com/"')) {
   fail("FAIL nextto/index.html: missing Open NextTo href");
 }
 if (!nextto.includes("detail-feature-grid")) fail("FAIL nextto/index.html: missing paired feature layout");
-for (const title of ["Upvote a need", "Watch the build", "Download the release"]) {
+if (!nextto.includes(`<p class="unit__subhead">${pageMeta["nextto/index.html"].description}</p>`)) {
+  fail("FAIL nextto/index.html: describe the archived project in the hero");
+}
+for (const title of ["Voting", "Public build plans", "Release notes and downloads"]) {
   if (!nextto.includes(`>${title}</h2>`)) {
     fail(`FAIL nextto/index.html: missing benefit title (${title})`);
   }
