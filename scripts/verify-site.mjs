@@ -895,7 +895,7 @@ if (sidefy.includes("/assets/sidefy/") || home.includes("/assets/sidefy/")) {
 }
 for (const href of [
   "https://apps.apple.com/app/id6751482006",
-  "https://sidefy.locusable.com/",
+  "https://nunc.locusable.com/",
   "/here-nunc/privacy/",
 ]) {
   if (!sidefy.includes(`href="${href}"`)) fail(`FAIL here-nunc/index.html: missing href ${href}`);
@@ -921,7 +921,7 @@ if (sidefy.includes(">One stream on the edge</h2>") || sidefy.includes(">Light e
 if (sidefy.includes("There’s a free trial") || !sidefy.includes("no free trial")) {
   fail("FAIL here-nunc/index.html: Nunc should state there is no free trial");
 }
-for (const needle of ["Local Processing", "sidefy.locusable.com", "github.com/sidefy-team/sidefy", "formerly Sidefy"]) {
+for (const needle of ["Local Processing", "nunc.locusable.com", "github.com/sidefy-team/sidefy", "formerly Sidefy"]) {
   if (!sidefyPrivacy.includes(needle)) fail(`FAIL here-nunc/privacy/index.html: missing ${needle}`);
 }
 
