@@ -107,15 +107,15 @@ const lastUpdatedByPage = {
   "nextto/index.html": "December 14, 2026",
 };
 
-const cssVersion = "265";
+const cssVersion = "266";
 const jsVersion = "73";
 
 const must = [
-  ["/favicon.ico?v=13", "studio favicon"],
-  ["/apple-touch-icon.png?v=13", "touch icon"],
-  ["/icon-192.png?v=13", "192px studio icon"],
-  ["/icon-512.png?v=13", "512px studio icon"],
-  ["/site.webmanifest?v=13", "studio manifest"],
+  ["/favicon.ico?v=14", "studio favicon"],
+  ["/apple-touch-icon.png?v=14", "touch icon"],
+  ["/icon-192.png?v=14", "192px studio icon"],
+  ["/icon-512.png?v=14", "512px studio icon"],
+  ["/site.webmanifest?v=14", "studio manifest"],
   ["/assets/site.css", "shared stylesheet"],
   ["/assets/site.js", "shared script"],
   [`site.css?v=${cssVersion}`, "css cache version"],
@@ -590,7 +590,7 @@ for (const [page, details] of [
 // --- shared assets ---
 if (!exists("assets/locus.svg")) fail("FAIL missing Locusable mark");
 for (const { src } of JSON.parse(read("site.webmanifest")).icons) {
-  if (!src.endsWith("?v=13") || !exists(src.split("?")[0].slice(1))) {
+  if (!src.endsWith("?v=14") || !exists(src.split("?")[0].slice(1))) {
     fail("FAIL missing or outdated studio icon: " + src);
   }
 }
@@ -598,7 +598,7 @@ const siteCss = read("assets/site.css");
 const siteJs = read("assets/site.js");
 
 for (const needle of [
-  "/assets/locus.svg?v=13",
+  "/assets/locus.svg?v=14",
   ".topbar",
   ".past",
   ".product__icon",
