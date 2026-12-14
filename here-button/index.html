@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#9b7100">
+  <meta name="theme-color" content="#f6f5f0">
   <title>Here Button — Keep your everyday buttons close</title>
   <meta name="description" content="A Mac app, free during beta, that keeps buttons from your apps in one floating panel. Pin actions, rename them, and dock the panel to your screen edge.">
   <link rel="canonical" href="https://locusable.com/here-button/">
-  <link rel="icon" href="/favicon.ico?v=10" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=10">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=10">
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=10">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="/favicon.ico?v=13" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=13">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=13">
+  <link rel="manifest" href="/site.webmanifest?v=13">
   <meta property="og:title" content="Here Button — Keep your everyday buttons close">
   <meta property="og:description" content="A Mac app, free during beta, that keeps buttons from your apps in one floating panel. Pin actions, rename them, and dock the panel to your screen edge.">
   <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Here Button — Keep your everyday buttons close">
   <meta name="twitter:description" content="A Mac app, free during beta, that keeps buttons from your apps in one floating panel. Pin actions, rename them, and dock the panel to your screen edge.">
-  <link rel="stylesheet" href="/assets/site.css?v=255">
+  <link rel="stylesheet" href="/assets/site.css?v=265">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -29,39 +29,41 @@
       <div class="topbar__inner">
         <a class="brand" href="/">Locusable <span class="brand__studio">Studio</span></a>
         <nav class="nav" aria-label="Studio">
+          <a href="/#work">Work</a>
           <a href="/about/">About</a>
-          <a href="/archive/">Archive</a>
+          <a href="/#archive">Archive</a>
         </nav>
       </div>
     </header>
 
     <main id="main-content" tabindex="-1">
       <section class="product-hero" aria-labelledby="product-title">
-        <img class="product-hero__icon" src="/assets/here-button/icon-256.png?v=2" width="84" height="84" alt="Here Button app icon">
-        <p class="platforms">Mac</p>
-        <h1 class="product-title" id="product-title">Here <em>Button</em> <span class="product-beta">Beta</span></h1>
-        <p class="unit__subhead">Keep buttons from your apps in one floating panel.</p>
-        <p class="status-note"><strong>No longer maintained.</strong> This page describes the last available version.</p>
-        <div class="unit__links">
-          <a
-            href="https://github.com/locusable-studio/HereButton-Releases/releases/latest/download/HereButton_latest.dmg"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Download</a>
-          <a
-            href="https://github.com/locusable-studio/HereButton-Releases"
-            target="_blank"
-            rel="noopener noreferrer"
-          >View on GitHub</a>
+        <div class="overview">
+          <img class="product-hero__icon" src="/assets/here-button/icon-256.png?v=2" width="84" height="84" alt="Here Button app icon">
+          <p class="platforms">Mac</p>
+          <h1 class="product-title" id="product-title">Here <em>Button</em> <span class="product-beta">Beta</span></h1>
+          <p class="unit__subhead">Keep buttons from your apps in one floating panel.</p>
+          <p class="status-note"><strong>No longer maintained.</strong> This page describes the last available version.</p>
+          <div class="unit__links">
+            <a href="https://github.com/locusable-studio/HereButton-Releases/releases/latest/download/HereButton_latest.dmg" target="_blank" rel="noopener noreferrer">Download DMG</a>
+            <a href="https://github.com/locusable-studio/HereButton-Releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          </div>
+          <nav class="product-resources" aria-label="Here Button resources">
+            <a href="https://github.com/locusable-studio/HereButton-Releases/blob/main/COMPATIBILITY.md" target="_blank" rel="noopener noreferrer">Compatibility</a>
+            <a href="https://github.com/locusable-studio/HereButton-Releases/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+            <a href="/here-button/privacy/">Privacy Policy</a>
+          </nav>
         </div>
-        <p class="preview-label">Mac · Hover to expand, move away to tuck it back</p>
-        <div class="unit__media unit__media--desktop-scroll" aria-label="Here Button screen-edge demo">
-          <figure>
-            <video autoplay muted loop playsinline width="806" height="664" poster="/assets/here-button/edge-docking-poster.jpg" aria-label="Here Button expands from the screen edge on hover and collapses when the pointer moves away">
-              <source src="/assets/here-button/edge-docking.mp4" type="video/mp4">
-              <a href="/assets/here-button/edge-docking.mp4">Watch the screen-edge demo</a>
-            </video>
-          </figure>
+        <div class="gallery">
+          <p class="preview-label">Mac · Screen edge demo</p>
+          <div class="unit__media unit__media--desktop-scroll" aria-label="Here Button screen-edge demo">
+            <figure>
+              <video autoplay muted loop playsinline width="806" height="664" poster="/assets/here-button/edge-docking-poster.jpg" aria-label="Here Button expands from the screen edge on hover and collapses when the pointer moves away">
+                <source src="/assets/here-button/edge-docking.mp4" type="video/mp4">
+                <a href="/assets/here-button/edge-docking.mp4">Watch the screen-edge demo</a>
+              </video>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -101,26 +103,26 @@
         <h3>Does Here Button collect personal data?</h3>
         <p>No. Pins and panel settings stay on your Mac. The app does not include advertising or analytics tracking.</p>
         <h3>Does it work with every button?</h3>
-        <p>Not every button. Here Button needs the control to be visible to macOS Accessibility. In practice, that usually includes most native Mac apps, Electron apps, and webpage buttons in browsers such as Chrome and Safari. Some apps and buttons are still unsupported — see the <a href="https://github.com/locusable-studio/HereButton-Releases/blob/main/COMPATIBILITY.md">compatibility list</a> or <a href="https://github.com/locusable-studio/HereButton-Releases/issues">report an issue</a>.</p>
+        <p>Not every button. Here Button needs the control to be visible to macOS Accessibility. In practice, that usually includes most native Mac apps, Electron apps, and webpage buttons in browsers such as Chrome and Safari. Some apps and buttons are still unsupported. See Compatibility above for the full list.</p>
         <h3>Will clicking a pin switch apps?</h3>
         <p>By default, Here Button brings the source app forward before triggering its control. You can enable background triggering for individual pins; whether it works depends on the source app.</p>
         <h3>Is Here Button open source?</h3>
-        <p>No. Here Button’s source code is not publicly available. Its <a href="https://github.com/locusable-studio/HereButton-Releases">public GitHub repository</a> provides downloads, release notes, compatibility information, and a place to report issues.</p>
+        <p>No. Here Button’s source code is not publicly available. Its public GitHub repository provides downloads, release notes, compatibility information, and a place to report issues.</p>
         <h3>How do I install it?</h3>
         <p>Download the DMG, open it, and drag Here Button into Applications. Launch it from Applications and allow Accessibility access in System Settings when prompted.</p>
         <h3>How do I update it?</h3>
         <p>Choose “Check for Updates…” from the menu bar to check for a new version. You can also download the latest installer using the Download link above.</p>
       </section>
+      <a class="next" href="/here-island/"><span>Next in archive</span>Here Island ↗</a>
     </main>
     <footer class="footer">
+      <div class="contact"><a href="mailto:locusablestudio@gmail.com">locusablestudio@gmail.com</a><a href="#main-content">Back to top ↑</a></div>
+      <div class="wordmark" aria-hidden="true">Locusable<span>.</span></div>
       <div class="footer__inner">
-        <span class="footer__legal">Copyright © 2026 Locusable Studio. All rights reserved. <span class="footer__updated">Last updated December 11, 2026</span></span>
-        <div class="footer__links">
-          <a href="/here-button/privacy/">Privacy Policy</a>
-        </div>
+        <span class="footer__legal">Copyright © 2026 Locusable Studio. All rights reserved. <span class="footer__updated">Last updated December 14, 2026</span></span>
       </div>
     </footer>
   </div>
-  <script src="/assets/site.js?v=71" defer></script>
+  <script src="/assets/site.js?v=73" defer></script>
 </body>
 </html>

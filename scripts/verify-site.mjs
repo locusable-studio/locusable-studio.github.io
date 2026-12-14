@@ -31,7 +31,6 @@ const pages = [
   "here-hackerba/index.html",
   "here-trmnl/index.html",
   "nextto/index.html",
-  "archive/index.html",
 ];
 
 const canonicalByPage = {
@@ -42,7 +41,6 @@ const canonicalByPage = {
   "admh/index.html": "https://locusable.com/admh/",
   "admh/privacy/index.html": "https://locusable.com/admh/privacy/",
   "about/index.html": "https://locusable.com/about/",
-  "archive/index.html": "https://locusable.com/archive/",
   "here-wallpaper/index.html": "https://locusable.com/here-wallpaper/",
   "here-wallpaper/privacy/index.html": "https://locusable.com/here-wallpaper/privacy/",
   "here-links/index.html": "https://locusable.com/here-links/",
@@ -58,14 +56,14 @@ const canonicalByPage = {
 
 const pageMeta = {
   "index.html": {
-    title: "Locusable Studio — Native apps for the things you come back to",
+    title: "Locusable Studio — Software for the little things we notice",
     description:
-      "Independent studio building native apps for Mac, iPhone, iPad, and Android: conversation search, a Mac screen-edge toolkit, and map wallpapers.",
+      "Explore Nunc, Here Wallpaper, ADMH, and Ginkgo. Independent software for Mac, iPhone, iPad, Android, and e-ink readers.",
   },
   "about/index.html": {
     title: "About Locusable Studio",
     description:
-      "A small independent studio making native tools for what’s already on the screen. Founded August 15, 2025.",
+      "An independent studio making native apps for Mac, iPhone, iPad, Android, and e-ink readers. Founded August 15, 2025.",
   },
   "here-island/index.html": {
     title: "Here Island — Now Playing in the MacBook notch",
@@ -73,14 +71,14 @@ const pageMeta = {
       "Free open-source media in the MacBook notch: artwork, controls, optional waveform, quick peek, lock screen card. Hide in screenshots and fullscreen.",
   },
   "here-nunc/index.html": {
-    title: "Nunc (formerly Sidefy) — Info stream on the Mac screen edge",
+    title: "Nunc (formerly Sidefy) — A timeline for Mac, iPhone, and iPad",
     description:
-      "Nunc, formerly Sidefy: Calendar, Reminders, GitHub, RSS, and plugins on the Mac screen edge, with reader mode and translation. Keyboard-friendly, processed on your Mac.",
+      "See meetings, reminders, RSS, and plugin updates together. Use the screen edge or Event Wall on Mac, and explore your day on iPhone and iPad.",
   },
   "here-wallpaper/index.html": {
     title: "Here Wallpaper — Map wallpapers for iPhone, iPad, and Mac",
     description:
-      "A place you care about as wallpaper — lock screen on iPhone and iPad, live under the icons on Mac.",
+      "Turn a familiar street or a faraway island into a map for your Lock Screen or Mac desktop. Choose the colors, lettering, and details that make it yours.",
   },
   "nextto/index.html": {
     title: "NextTo — An experiment in building tools by vote",
@@ -89,31 +87,35 @@ const pageMeta = {
 };
 
 const lastUpdatedByPage = {
-  "here-button/index.html": "December 11, 2026",
+  "here-button/index.html": "December 14, 2026",
   "here-button/privacy/index.html": "October 20, 2026",
-  "index.html": "December 11, 2026",
-  "ginkgo/index.html": "December 11, 2026",
-  "admh/index.html": "December 11, 2026",
+  "index.html": "December 14, 2026",
+  "ginkgo/index.html": "December 14, 2026",
+  "admh/index.html": "December 14, 2026",
   "admh/privacy/index.html": "December 8, 2026",
-  "about/index.html": "December 11, 2026",
-  "archive/index.html": "December 11, 2026",
-  "here-wallpaper/index.html": "September 24, 2026",
+  "about/index.html": "December 14, 2026",
+  "here-wallpaper/index.html": "December 14, 2026",
   "here-wallpaper/privacy/index.html": "August 23, 2026",
-  "here-links/index.html": "September 9, 2026",
+  "here-links/index.html": "December 14, 2026",
   "here-links/privacy/index.html": "July 24, 2026",
-  "here-nunc/index.html": "October 3, 2026",
+  "here-nunc/index.html": "December 14, 2026",
   "here-nunc/privacy/index.html": "September 16, 2026",
-  "here-island/index.html": "October 15, 2026",
+  "here-island/index.html": "December 14, 2026",
   "here-island/privacy/index.html": "August 28, 2026",
-  "here-hackerba/index.html": "September 9, 2026",
-  "here-trmnl/index.html": "September 9, 2026",
-  "nextto/index.html": "December 11, 2026",
+  "here-hackerba/index.html": "December 14, 2026",
+  "here-trmnl/index.html": "December 14, 2026",
+  "nextto/index.html": "December 14, 2026",
 };
 
-const cssVersion = "255";
-const jsVersion = "71";
+const cssVersion = "265";
+const jsVersion = "73";
 
 const must = [
+  ["/favicon.ico?v=13", "studio favicon"],
+  ["/apple-touch-icon.png?v=13", "touch icon"],
+  ["/icon-192.png?v=13", "192px studio icon"],
+  ["/icon-512.png?v=13", "512px studio icon"],
+  ["/site.webmanifest?v=13", "studio manifest"],
   ["/assets/site.css", "shared stylesheet"],
   ["/assets/site.js", "shared script"],
   [`site.css?v=${cssVersion}`, "css cache version"],
@@ -186,24 +188,7 @@ const flatFaqPages = new Set([
   "nextto/index.html",
 ]);
 
-const themeColors = {
-  "admh/index.html": "#62538a",
-  "admh/privacy/index.html": "#62538a",
-  "about/index.html": "#9b7100",
-  "here-button/index.html": "#9b7100",
-  "here-button/privacy/index.html": "#9b7100",
-  "here-wallpaper/index.html": "#328e3a",
-  "here-wallpaper/privacy/index.html": "#328e3a",
-  "here-links/index.html": "#1479bd",
-  "here-links/privacy/index.html": "#1479bd",
-  "here-nunc/index.html": "#d5312c",
-  "here-nunc/privacy/index.html": "#d5312c",
-  "here-island/index.html": "#85209d",
-  "here-island/privacy/index.html": "#85209d",
-  "here-hackerba/index.html": "#d95700",
-  "here-trmnl/index.html": "#3347a5",
-  "nextto/index.html": "#2563eb",
-};
+const studioBackground = "#f6f5f0";
 
 const read = (page) => fs.readFileSync(path.join(root, page), "utf8");
 const exists = (rel) => fs.existsSync(path.join(root, rel));
@@ -222,26 +207,23 @@ for (const page of pages) {
 
   const navigation = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
   const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] || "";
-  if (!/href="\/about\/"[^>]*>About<\/a>/.test(navigation) || !/href="\/archive\/"[^>]*>Archive<\/a>/.test(navigation)) {
+  if (!/href="\/about\/"[^>]*>About<\/a>/.test(navigation) || !/href="\/#archive"[^>]*>Archive<\/a>/.test(navigation)) {
     fail(`FAIL ${page}: top navigation should keep About and Archive`);
   }
   if (page === "about/index.html" && !navigation.includes('aria-current="page"')) {
     fail(`FAIL ${page}: About should be marked current in the top navigation`);
   }
-  if (page === "archive/index.html" && !navigation.includes('aria-current="page"')) {
-    fail(`FAIL ${page}: Archive should be marked current in the top navigation`);
-  }
   if (page === "index.html") {
     const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] || "";
-    if (/href="\/about\/"/.test(main) || /href="\/archive\/"/.test(main)) {
-      fail(`FAIL ${page}: About and Archive belong in the top navigation, not under the catalog lead`);
+    if (!main.includes('href="/about/"') || !main.includes('id="archive"')) {
+      fail(`FAIL ${page}: missing studio or archive section link`);
     }
-    if (/footer__links/.test(footer) || /href="\/about\/"/.test(footer) || /href="\/archive\/"/.test(footer)) {
-      fail(`FAIL ${page}: homepage footer should be copyright only`);
+    if (/footer__links/.test(footer) || /href="\/about\/"/.test(footer) || /href="\/#archive"/.test(footer)) {
+      fail(`FAIL ${page}: avoid duplicate navigation in homepage footer`);
     }
   }
-  if ((page === "about/index.html" || page === "archive/index.html") && /footer__links/.test(footer)) {
-    fail(`FAIL ${page}: About/Archive pages should not have footer links`);
+  if (page === "about/index.html" && /footer__links/.test(footer)) {
+    fail(`FAIL ${page}: About page should not have footer links`);
   }
   const updated = lastUpdatedByPage[page];
   const updatedLine = `Last updated ${updated}`;
@@ -265,6 +247,9 @@ for (const page of pages) {
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
   if (new Set(ids).size !== ids.length) fail(`FAIL ${page}: duplicate element ids`);
   for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^https?:\/\/github\.com\/(?:orgs\/)?locusable-studio\/?(?:[?#]|$)/i.test(url)) {
+      fail("FAIL " + page + ": unexpected GitHub organization link");
+    }
     if (url.startsWith("#")) {
       if (!ids.includes(url.slice(1))) fail(`FAIL ${page}: missing anchor ${url}`);
     } else if (url.startsWith("/") && !url.startsWith("//")) {
@@ -349,7 +334,7 @@ for (const page of pages) {
     }
   }
 
-  const color = themeColors[page];
+  const color = studioBackground;
   if (color && !html.includes(`name="theme-color" content="${color}"`)) {
     fail(`FAIL ${page}: theme-color should be ${color}`);
   }
@@ -388,7 +373,6 @@ else {
     "https://locusable.com/admh/",
     "https://locusable.com/admh/privacy/",
     "https://locusable.com/about/",
-    "https://locusable.com/archive/",
     "https://locusable.com/here-island/",
     "https://locusable.com/here-island/privacy/",
     "https://locusable.com/here-wallpaper/",
@@ -408,7 +392,7 @@ else {
 
 // --- home & hubs ---
 const home = htmlByPage["index.html"];
-const archive = htmlByPage["archive/index.html"];
+const archive = home.match(/<section class="past" id="archive"[^>]*>[\s\S]*?<\/section>/)?.[0] || "";
 const about = htmlByPage["about/index.html"];
 
 for (const needle of [
@@ -434,10 +418,10 @@ for (const needle of [
 }
 
 if (!home.includes('href="/about/"')) fail("FAIL index.html: missing About link");
-if (!home.includes("<h1>Native apps for the things you come back to.</h1>")) {
+if (!home.includes("<h1>Software for<br>the little things<br>we notice<span>.</span></h1>")) {
   fail("FAIL index.html: missing studio headline");
 }
-if (!home.includes('<p class="catalog__lead">We make the little tools we wish our devices came with.</p>')) {
+if (!home.includes('<p class="intro">We build native apps around the small frustrations of everyday life.</p>')) {
   fail("FAIL index.html: missing the one-sentence studio lead");
 }
 for (const line of [
@@ -453,7 +437,7 @@ for (const [href, label] of [
   ["/here-wallpaper/", "Explore Here Wallpaper"],
   ["/here-nunc/", "Explore Nunc"],
   ["/ginkgo/", "Explore Ginkgo"],
-  ["/archive/", "Archive"],
+  ["/#archive", "Archive"],
 ]) {
   if (!home.includes(`<a href="${href}">${label}</a>`)) {
     fail(`FAIL index.html: missing ${label} link to ${href}`);
@@ -462,14 +446,17 @@ for (const [href, label] of [
 if (home.includes("HereButton_latest.dmg") || home.includes(">Download</a>")) {
   fail("FAIL index.html: catalog cards should link to product pages, not Download");
 }
-if (home.includes('href="/here-button/"') || home.includes('href="/here-island/"') || home.includes('href="/here-links/"') || home.includes('href="/here-hackerba/"') || home.includes('href="/here-trmnl/"') || home.includes('href="/nextto/"')) {
-  fail("FAIL index.html: archived and unreleased products do not belong on the released page");
+const selected = home.split('<section class="manifesto">')[0];
+for (const [slug] of archivedProducts) {
+  if (selected.includes(`href="/${slug}/"`) || !home.includes(`class="record" href="/${slug}/"`)) {
+    fail(`FAIL index.html: ${slug} should appear in the archive only`);
+  }
 }
 if ((home.match(/class="product"/g) || []).length !== 4) {
   fail("FAIL index.html: homepage should list four products");
 }
-if (home.match(/<article class="product" data-app="([^"]+)">/)?.[1] !== "admh") {
-  fail("FAIL index.html: ADMH should be the first product");
+if (home.match(/<article class="product" data-app="([^"]+)">/)?.[1] !== "nunc") {
+  fail("FAIL index.html: Nunc should be the first product");
 }
 if (!home.includes('<p class="product-aka">Formerly Sidefy</p>') || !home.includes("<em>Nunc</em>")) {
   fail("FAIL index.html: Nunc card should keep the title and Formerly Sidefy aka");
@@ -495,11 +482,11 @@ if (/coming soon/i.test(admh) || /href="\/admh\/"[^\n]*coming soon/i.test(about)
 if (!about.includes('href="/here-nunc/"') || !about.includes("formerly Sidefy")) {
   fail("FAIL about/index.html: Nunc should be named with formerly Sidefy");
 }
-if (!about.includes('past projects, including <a href="/here-button/">Here Button</a>, in the <a href="/archive/">Archive</a>')) {
+if (!about.includes('past projects, including <a href="/here-button/">Here Button</a>, in the <a href="/#archive">Archive</a>')) {
   fail("FAIL about/index.html: list Here Button as an archived project");
 }
 if (!home.includes('<html lang="en" data-app="studio">')) {
-  fail("FAIL index.html: homepage should use data-app=studio for brand gold");
+  fail("FAIL index.html: homepage should use data-app=studio");
 }
 for (const [app, title] of [
   ["admh", "<em>ADMH</em>"],
@@ -520,83 +507,29 @@ if (!home.includes('class="product-title"')) {
 if (!about.includes('data-app="studio"')) {
   fail("FAIL about/index.html: studio pages should keep data-app=studio");
 }
-if (!archive.includes('<html lang="en" data-app="studio">')) {
-  fail("FAIL archive/index.html: Archive should use data-app=studio for brand gold");
+if (/<(?:img|video|picture)\b/.test(archive)) fail("FAIL index.html: archive should stay text-only");
+if (!archive.includes("no longer maintained") || (archive.match(/class="record"/g) || []).length !== archivedProducts.length) {
+  fail("FAIL index.html: expected all archived projects with maintenance notice");
 }
 for (const [slug, title] of archivedProducts) {
-  const page = `${slug}/index.html`;
-  if (!archive.includes(`<a href="/${slug}/">Explore ${title}</a>`)) {
-    fail(`FAIL archive/index.html: missing Explore ${title} link`);
+  const page = slug + "/index.html";
+  if (!archive.includes(`href="/${slug}/"><strong>${title}</strong>`)) {
+    fail(`FAIL index.html: missing archive link for ${title}`);
   }
   if (!htmlByPage[page]?.includes('<p class="status-note"><strong>No longer maintained.</strong> This page describes the last available version.</p>')) {
     fail(`FAIL ${page}: missing shared archive status notice`);
   }
 }
-if ((archive.match(/class="product"/g) || []).length !== archivedProducts.length) {
-  fail(`FAIL archive/index.html: expected ${archivedProducts.length} product rows`);
-}
-if (!archive.includes(pageMeta["nextto/index.html"].description)) {
-  fail("FAIL archive/index.html: missing NextTo product card line");
-}
-for (const [app, title] of [
-  ["island", "Here <em>Island</em>"],
-  ["nextto", "<em>NextTo</em>"],
-  ["trmnl", "Here <em>TRMNL</em>"],
-  ["links", "Here <em>Links</em>"],
-  ["hackerba", "Here <em>HackerBa</em>"],
-]) {
-  if (!archive.includes(`<article class="product" data-app="${app}">`)) {
-    fail(`FAIL archive/index.html: product card missing data-app=${app}`);
-  }
-  if (!archive.includes(title)) {
-    fail(`FAIL archive/index.html: product title should use accent em (${title})`);
-  }
-}
-if (!archive.includes('class="product-title"')) {
-  fail("FAIL archive/index.html: product titles should use product-title for accent em");
-}
-if (!archive.includes("<title>Archive — Locusable Studio</title>")) {
-  fail("FAIL archive/index.html: title should be Archive — Locusable Studio");
-}
-if (!archive.includes('property="og:title" content="Archive — Locusable Studio"')) {
-  fail("FAIL archive/index.html: og:title should be Archive — Locusable Studio");
-}
-if (/Unmaintained/i.test(archive)) {
-  fail("FAIL archive/index.html: public copy must not contain Unmaintained");
-}
-if (archive.includes("/unmaintained/")) {
-  fail("FAIL archive/index.html: canonical/nav paths must use /archive/");
-}
 
-// --- legacy /unmaintained/ redirect-only ---
-if (!exists("unmaintained/index.html")) {
-  fail("FAIL unmaintained/index.html: legacy path should remain as a redirect");
-} else {
-  const legacy = read("unmaintained/index.html");
-  if (!/http-equiv=["']refresh["']/i.test(legacy) || !legacy.includes("url=/archive/")) {
-    fail("FAIL unmaintained/index.html: should meta-refresh to /archive/");
-  }
-  if (!legacy.includes('location.replace("/archive/")') && !legacy.includes("location.replace('/archive/')")) {
-    fail("FAIL unmaintained/index.html: should JS-replace to /archive/");
-  }
-  if (!legacy.includes('href="/archive/"')) {
-    fail("FAIL unmaintained/index.html: should include an /archive/ fallback link");
-  }
-  if (/Unmaintained/i.test(legacy)) {
-    fail("FAIL unmaintained/index.html: redirect page must not expose Unmaintained");
-  }
-  if (legacy.includes('class="topbar"') || legacy.includes('class="catalog"')) {
-    fail("FAIL unmaintained/index.html: should be redirect-only, not a full page");
-  }
-}
-
-// --- legacy /here-sidefy/ redirect to /here-nunc/ ---
+// Legacy URLs go straight to their final destinations.
 for (const [rel, dest, label] of [
+  ["archive/index.html", "/#archive", "Archive"],
+  ["unmaintained/index.html", "/#archive", "Archive"],
   ["here-sidefy/index.html", "/here-nunc/", "Nunc"],
   ["here-sidefy/privacy/index.html", "/here-nunc/privacy/", "Nunc Privacy Policy"],
 ]) {
   if (!exists(rel)) {
-    fail(`FAIL ${rel}: legacy Sidefy path should remain as a redirect`);
+    fail(`FAIL ${rel}: legacy path should remain as a redirect`);
     continue;
   }
   const legacy = read(rel);
@@ -625,12 +558,12 @@ for (const page of pages) {
   if (/Unmaintained/i.test(htmlByPage[page])) {
     fail(`FAIL ${page}: outward copy must not contain Unmaintained`);
   }
-  if (htmlByPage[page].includes("/unmaintained/")) {
-    fail(`FAIL ${page}: internal hrefs must use /archive/, not /unmaintained/`);
+  if (htmlByPage[page].includes("/archive/")) {
+    fail(`FAIL ${page}: internal hrefs must use /#archive`);
   }
 }
-if (read("sitemap.xml").includes("/unmaintained/")) {
-  fail("FAIL sitemap.xml: should list /archive/, not /unmaintained/");
+if (/\/(?:unmaintained|archive)\/|#archive/.test(read("sitemap.xml"))) {
+  fail("FAIL sitemap.xml: should omit legacy archive URLs and fragments");
 }
 if (read("sitemap.xml").includes("/here-sidefy/")) {
   fail("FAIL sitemap.xml: should list /here-nunc/, not /here-sidefy/");
@@ -640,18 +573,34 @@ if (home.includes('href="/coming-soon/"') || pages.some((page) => htmlByPage[pag
 }
 
 const productIconCount = (html) => (html.match(/class="product__icon"[^>]*width="72" height="72"/g) || []).length;
-if (productIconCount(home) !== 4 || productIconCount(archive) !== 6) {
-  fail("FAIL hub pages: product icons should declare 72px dimensions");
+if (productIconCount(home) !== 4) {
+  fail("FAIL index.html: product icons should declare 72px dimensions");
+}
+
+for (const [page, details] of [
+  ["ginkgo/index.html", ["Reading calendar", "Continue Reading", "Duokan Desktop", "WeRead e-ink app", "account restrictions"]],
+  ["admh/index.html", ["All-day memory", "Recollections", "OpenAI Responses API", "Token usage", "speaker matching"]],
+  ["here-nunc/index.html", ["Event Wall", "iCloud", "MCP", "Apple Translation", "daily agenda"]],
+]) {
+  for (const detail of details) {
+    if (!htmlByPage[page].includes(detail)) fail("FAIL " + page + ": missing " + detail);
+  }
 }
 
 // --- shared assets ---
+if (!exists("assets/locus.svg")) fail("FAIL missing Locusable mark");
+for (const { src } of JSON.parse(read("site.webmanifest")).icons) {
+  if (!src.endsWith("?v=13") || !exists(src.split("?")[0].slice(1))) {
+    fail("FAIL missing or outdated studio icon: " + src);
+  }
+}
 const siteCss = read("assets/site.css");
 const siteJs = read("assets/site.js");
 
 for (const needle of [
+  "/assets/locus.svg?v=13",
   ".topbar",
-  ".catalog",
-  ".catalog__lead",
+  ".past",
   ".product__icon",
   ".product-hero",
   ".prose",
@@ -659,82 +608,33 @@ for (const needle of [
   ".detail-feature-grid",
   ".feature-list",
   ".product-faq {",
-  ".product-faq summary,",
-  ".product-faq h3,",
+  ".product-faq h3",
+  ".collection",
+  ".plate",
+  ".story",
+  ".record",
+  ".gallery",
+  ".wordmark",
+  ".product-aka",
+  "prefers-color-scheme: dark",
+  "prefers-reduced-motion: reduce",
+  "white-space: pre-wrap",
+  "overflow-wrap: anywhere",
+  "--bg: " + studioBackground,
 ]) {
   if (!siteCss.includes(needle)) fail(`FAIL assets/site.css: missing ${needle}`);
 }
-if (siteCss.includes(".product-faq details + details") ||
-    siteCss.includes(".product-faq h3 + p + h3") ||
-    siteCss.includes(".product-faq dd + dt")) {
-  fail("FAIL assets/site.css: FAQ inter-item border dividers should be removed");
-}
-if (!/main > \.unit,\s*\.product-faq,\s*\.detail-feature-grid \{\s*border-top:/.test(siteCss)) {
-  fail("FAIL assets/site.css: section-level product-faq border-top should remain");
-}
-if (!siteCss.includes(".unit__media img {") || !siteCss.includes("border-radius: 8px;")) {
-  fail("FAIL assets/site.css: screenshots should use the minimal bordered treatment");
-}
-if (!siteCss.includes(".topbar__inner {") || !siteCss.includes("width: min(100% - 32px, var(--max));")) {
-  fail("FAIL assets/site.css: navigation should use the minimal site width");
-}
-if (!/\.topbar \{[\s\S]*?position:\s*fixed;/.test(siteCss) ||
-    !siteCss.includes("border-bottom: 1px solid var(--line);") ||
-    siteCss.includes(".topbar.is-scrolled") ||
-    !siteCss.includes("--topbar-height:") ||
-    !/\.site-shell \{[\s\S]*?padding-top:\s*var\(--topbar-height\);/.test(siteCss)) {
-  fail("FAIL assets/site.css: topbar should be fixed with always-on border and spacer");
-}
-if (siteJs.includes('classList.toggle("is-scrolled"') || siteJs.includes("initTopbarScroll")) {
-  fail("FAIL assets/site.js: topbar should not toggle .is-scrolled on scroll");
-}
-if (!/\.install-snippet__code \{[\s\S]*?white-space:\s*pre-wrap;/.test(siteCss)) {
-  fail("FAIL assets/site.css: install snippet must wrap");
-}
-if (siteCss.includes("Maplestory")) fail("FAIL assets/site.css: custom brand font should be removed");
-if (!siteCss.includes(".product-aka") || !siteCss.includes(".product-hero .product-aka")) {
-  fail("FAIL assets/site.css: product-aka should mark former product names");
-}
-if (!/\.product h2:has\(\+ \.product-aka\) \{/.test(siteCss)) {
-  fail("FAIL assets/site.css: catalog aka line should sit close under the title");
-}
-
-for (const [app, color] of Object.entries({
-  studio: "#9b7100",
-  admh: "#62538a",
-  wallpaper: "#328e3a",
-  links: "#1479bd",
-  nunc: "#d5312c",
-  island: "#85209d",
-  hackerba: "#d95700",
-  trmnl: "#3347a5",
-  nextto: "#2563eb",
-})) {
-  if (!siteJs.includes(`${app}: "${color}"`)) {
-    fail(`FAIL assets/site.js: APP_THEME_COLORS should map ${app} to ${color}`);
+for (const page of pages) {
+  const html = htmlByPage[page];
+  if (!html.includes('href="/#work"') || !html.includes('class="contact"')) {
+    fail(`FAIL ${page}: missing work navigation or studio contact`);
   }
-  if (!siteCss.includes(`[data-app="${app}"] { --accent: ${color}; }`)) {
-    fail(`FAIL assets/site.css: ${app} accent should be ${color}`);
+  if (html.includes('class="overview"') && (!html.includes('class="gallery"') || !html.includes('class="next"'))) {
+    fail(`FAIL ${page}: missing project gallery or next project`);
   }
 }
-if (!/\.brand \{[\s\S]*?color:\s*var\(--fg\);/.test(siteCss)) {
-  fail("FAIL assets/site.css: .brand should use var(--fg)");
-}
-if (!siteCss.includes(".brand__studio") || !siteCss.includes("color: var(--accent-ink, var(--accent));")) {
-  fail("FAIL assets/site.css: .brand__studio should follow page accent");
-}
-if (!siteCss.includes('[data-app="studio"] { --accent: #9b7100; }') ||
-    !siteCss.includes('[data-app="studio"] { --accent-ink: #ddc274; }')) {
-  fail("FAIL assets/site.css: studio accent / accent-ink should remain gold");
-}
-if (!siteCss.includes("--link: var(--accent-ink, var(--accent));")) {
-  fail("FAIL assets/site.css: links should follow the page accent");
-}
-if (!siteCss.includes(".product__links a") || !siteCss.includes("color: var(--link);")) {
-  fail("FAIL assets/site.css: catalog links should follow the product accent");
-}
-if (siteCss.includes("#075fbb") || siteCss.includes("#72b7ff")) {
-  fail("FAIL assets/site.css: leftover global blue link color");
+if (!siteJs.includes("bindAppStoreLinks") || !siteJs.includes("showModal")) {
+  fail("FAIL assets/site.js: missing store links or screenshot viewer");
 }
 
 // --- here-button ---
@@ -744,14 +644,8 @@ const hereButtonPrivacy = htmlByPage["here-button/privacy/index.html"];
 if (!hereButton.includes('class="platforms">Mac</p>')) {
   fail("FAIL here-button/index.html: platform line should be Mac");
 }
-const hereButtonCard = (archive.match(/<article class="product"[^>]*>[\s\S]*?<\/article>/g) || [])
-  .find((card) => card.includes('href="/here-button/"')) || "";
-if (!hereButtonCard.includes("Keep buttons from your Mac apps in a floating panel.") ||
-    !hereButtonCard.includes('<span>Mac</span> · <a href="/here-button/">Explore Here Button</a>')) {
-  fail("FAIL archive/index.html: Here Button card should include its description, platform, and product link");
-}
-if (!hereButton.includes("HereButton_latest.dmg") || !hereButton.includes("View on GitHub")) {
-  fail("FAIL here-button/index.html: Download and View on GitHub should stay on the product page");
+if (!hereButton.includes("HereButton_latest.dmg") || !hereButton.includes(">Releases</a>")) {
+  fail("FAIL here-button/index.html: Download and release repository should stay on the product page");
 }
 if (!exists("assets/here-button/icon-256.png") || !exists("assets/here-button/edge-docking.mp4")) {
   fail("FAIL missing Here Button media assets");
@@ -825,10 +719,12 @@ for (const alt of [
   }
 }
 for (const title of [
-  "Find a place",
-  "Themes, type, and layers",
-  "Favorites, Shortcuts, and widgets",
-  "Between wallpaper and icons",
+  "How much of home fits on a screen?",
+  "Draw the same city twice",
+  "Leave room for the clock",
+  "One place, two palettes",
+  "A different favorite tomorrow",
+  "Wake up somewhere new",
 ]) {
   if (!wallpaper.includes(`>${title}</h2>`)) {
     fail(`FAIL here-wallpaper/index.html: missing benefit title (${title})`);
@@ -883,14 +779,9 @@ if (
 if (wallpaper.includes("Pro is a monthly or yearly subscription.")) {
   fail("FAIL here-wallpaper/index.html: free FAQ still says only monthly/yearly without Lifetime / one-time purchase");
 }
-const wallpaperProAnswer =
-  "Pro: more themes and fonts, plus the option to hide the export credit. Some themes are free, and map layers are open to everyone.";
-const wallpaperProMatch = wallpaper.match(/<h3>What does Pro include\?<\/h3>\s*<p>([^<]*)<\/p>/);
-if (!wallpaperProMatch || wallpaperProMatch[1] !== wallpaperProAnswer) {
-  fail("FAIL here-wallpaper/index.html: Pro FAQ should use the locked English");
-}
-if (wallpaperProMatch && /(?:more|extra|additional)[^.]{0,80}map layers|map layers(?! are open to everyone)/i.test(wallpaperProMatch[1])) {
-  fail("FAIL here-wallpaper/index.html: Pro FAQ must not claim map layers");
+const wallpaperProAnswer = wallpaper.match(/<h3>What does Pro include\?<\/h3>\s*<p>([^<]*)<\/p>/)?.[1] || "";
+for (const detail of ["Basic map layers are free", "fine-grained controls", "custom theme", "font imports", "credits"]) {
+  if (!wallpaperProAnswer.includes(detail)) fail("FAIL here-wallpaper/index.html: missing Pro distinction: " + detail);
 }
 for (const [name, html] of [
   ["here-wallpaper/index.html", wallpaper],
@@ -921,7 +812,7 @@ if (exists("assets/here-links/shots") || exists("assets/shots") || exists("asset
 if (!island.includes('alt="Quick peek on track change"') || !island.includes("New track, quick peek")) {
   fail("FAIL here-island/index.html: peek.gif alt / New track title missing");
 }
-if (!htmlByPage["here-nunc/index.html"].includes('alt="Nunc screen-edge info stream"') || !htmlByPage["here-nunc/index.html"].includes("One stream, no app switching")) {
+if (!htmlByPage["here-nunc/index.html"].includes('alt="Nunc screen-edge info stream"') || !htmlByPage["here-nunc/index.html"].includes("A glance or the whole wall")) {
   fail("FAIL here-nunc/index.html: shot-hero alt / One stream title missing");
 }
 if (!htmlByPage["here-nunc/index.html"].includes('alt="Nunc desktop feed columns"')) {
@@ -1010,11 +901,12 @@ for (const href of [
   if (!sidefy.includes(`href="${href}"`)) fail(`FAIL here-nunc/index.html: missing href ${href}`);
 }
 for (const title of [
-  "One stream, no app switching",
-  "Calendar to GitHub to news",
-  "Keyboard-friendly",
-  "Quiet until you need it",
-  "Processed on your Mac",
+  "A glance or the whole wall",
+  "Bring your own sources",
+  "Zoom in on a busy hour",
+  "Give a release its own color",
+  "Read in the language you prefer",
+  "Set up your feeds once",
 ]) {
   if (!sidefy.includes(`>${title}</h2>`)) {
     fail(`FAIL here-nunc/index.html: missing benefit title (${title})`);
@@ -1038,18 +930,16 @@ const nextto = htmlByPage["nextto/index.html"];
 if (!exists("assets/nextto/icon-192.png")) {
   fail("FAIL missing assets/nextto/icon-192.png");
 }
-if (!nextto.includes("/assets/nextto/icon-192.png") || !archive.includes("/assets/nextto/icon-192.png")) {
+if (!nextto.includes("/assets/nextto/icon-192.png")) {
   fail("FAIL nextto icon should live at assets/nextto/icon-192.png");
 }
 if (!nextto.includes('class="platforms">Web</p>')) {
   fail("FAIL nextto/index.html: platform line should be Web");
 }
-if (!archive.includes("<span>Web</span>")) {
-  fail("FAIL archive/index.html: NextTo card platform should match the product page");
+if (!archive.includes("<small>Web</small>")) {
+  fail("FAIL index.html: NextTo card platform should match the product page");
 }
-if (!nextto.includes('href="https://nextto.locusable.com/"')) {
-  fail("FAIL nextto/index.html: missing Open NextTo href");
-}
+if (!nextto.includes('id="data"')) fail("FAIL nextto/index.html: missing archived data use answer");
 if (!nextto.includes("detail-feature-grid")) fail("FAIL nextto/index.html: missing paired feature layout");
 if (!nextto.includes(`<p class="unit__subhead">${pageMeta["nextto/index.html"].description}</p>`)) {
   fail("FAIL nextto/index.html: describe the archived project in the hero");
@@ -1105,7 +995,7 @@ if (!exists("assets/nunc/shot-mac-feed-columns.webp")) {
 if (sidefyGrid.includes("unit__media") || sidefyGrid.includes("shot-mac-screen-edge.webp") || sidefyGrid.includes("shot-mac-feed-columns.webp")) {
   fail("FAIL here-nunc/index.html: detail-feature-grid must not hold screenshots / unit__media");
 }
-if (!sidefy.includes('id="stream-title">One stream, no app switching</h2>') || !sidefy.includes("unit__copy--solo")) {
+if (!sidefy.includes('id="stream-title">A glance or the whole wall</h2>') || !sidefy.includes("unit__copy--solo")) {
   fail("FAIL here-nunc/index.html: One stream benefit should remain copy-only");
 }
 
@@ -1137,14 +1027,7 @@ if (!wallpaperHero.includes("unit__media--desktop-scroll")) {
 if (wallpaperGrid.includes("shot-iphone-acropolis.webp") || wallpaperGrid.includes("shot-mac-maldives.webp")) {
   fail("FAIL here-wallpaper/index.html: phone and desktop previews belong in the hero");
 }
-for (const [name, hero] of [["here-nunc", sidefyHero], ["here-wallpaper", wallpaperHero]]) {
-  const subhead = hero.indexOf('class="unit__subhead"');
-  const pills = hero.indexOf('class="press-pills"');
-  const links = hero.indexOf('class="unit__links"');
-  if (!(subhead >= 0 && pills > subhead && links > pills)) {
-    fail(`FAIL ${name}/index.html: press-pills should sit after the product description and before download links`);
-  }
-}
+
 
 const islandHero = sectionSlice(island, '<section class="product-hero"');
 const islandGrid = gridSlice(island);
@@ -1158,85 +1041,64 @@ if (islandGrid.includes("unit__media") || islandGrid.includes("shot-mac-quick-pe
 const nexttoHero = sectionSlice(nextto, '<section class="product-hero"');
 const nexttoGrid = gridSlice(nextto);
 if (!nexttoHero.includes("shot-web-home.webp") || !nexttoHero.includes("unit__media--desktop-peek")) {
-  fail("FAIL nextto/index.html: product-hero must include shot-web-home.webp after Open NextTo");
+  fail("FAIL nextto/index.html: product-hero must include shot-web-home.webp in the archive preview");
 }
 if (nexttoGrid.includes("unit__media") || nexttoGrid.includes("shot-web-home.webp")) {
   fail("FAIL nextto/index.html: detail-feature-grid must not hold shot-web-home.webp / unit__media");
 }
 
-// --- sspai CSS pills (English two-line Featured in/on; detail pages under title only; no catalog list) ---
-const SSPAI_SIDEFY = "https://sspai.com/post/102198";
-const SSPAI_WALLPAPER = "https://sspai.com/post/114211";
-const twoLinePill = (href, brand, label) =>
-  `<a class="press-pill" href="${href}" target="_blank" rel="noopener noreferrer">
-            <span class="press-pill__brand">${brand}</span>
-            <span class="press-pill__label">${label}</span>
-          </a>`;
-const PILL_SIDEFY_MATRIX = twoLinePill(SSPAI_SIDEFY, "sspai", "Featured in Matrix");
-const PILL_SIDEFY_HOME = twoLinePill(SSPAI_SIDEFY, "sspai", "Featured on Home");
-const PILL_WALLPAPER_MATRIX = twoLinePill(SSPAI_WALLPAPER, "sspai", "Featured in Matrix");
-const PILL_WALLPAPER_HOME = twoLinePill(SSPAI_WALLPAPER, "sspai", "Featured on Home");
-const APP_STORE_SIDEFY = "https://apps.apple.com/app/id6751482006";
-const PILL_SIDEFY_APPSTORE = twoLinePill(APP_STORE_SIDEFY, "App Store", "China Mac Paid #1 · 2025");
-const APP_STORE_WALLPAPER = "https://apps.apple.com/app/id6789155385";
-const PILL_WALLPAPER_APPSTORE = twoLinePill(APP_STORE_WALLPAPER, "App Store", "China Free · Graphics & Design #153 · 2026");
-if (exists("assets/nunc/sspai-matrix-badge.png") || exists("assets/sidefy/sspai-matrix-badge.png")) {
-  fail("FAIL assets/nunc/sspai-matrix-badge.png: PNG badge must be removed");
-}
-if (home.includes("press-badge") || home.includes("sspai-matrix-badge") || sidefy.includes("press-badge") || sidefy.includes("sspai-matrix-badge") || wallpaper.includes("press-badge")) {
-  fail("FAIL: obsolete .press-badge / PNG badge markup still present");
-}
-if (home.includes("press-pill") || home.includes("sspai.com/post") || home.includes("Mac Paid #1")) {
-  fail("FAIL index.html: sspai/App Store ranking pills belong on detail pages only, not the catalog list");
-}
-if (!sidefy.includes(PILL_SIDEFY_MATRIX) || !sidefy.includes(PILL_SIDEFY_HOME) || !sidefy.includes(PILL_SIDEFY_APPSTORE) || !sidefy.includes("press-pills")) {
-  fail("FAIL here-nunc/index.html: missing English Featured in Matrix, Featured on Home, and App Store China Mac Paid #1 two-line press-pills under title");
-}
-if (sidefy.includes('press-pill__label">Mac Paid #1 · 2025')) {
-  fail("FAIL here-nunc/index.html: App Store ranking label must be China Mac Paid #1 · 2025");
-}
-if (
-  sidefy.includes("Matrix精选") ||
-  sidefy.includes("首页推荐") ||
-  sidefy.includes("编辑精选") ||
-  sidefy.includes("Featured on sspai") ||
-  sidefy.includes("On sspai") ||
-  sidefy.includes("Matrix Featured") ||
-  sidefy.includes("Home Featured")
-) {
-  fail("FAIL here-nunc/index.html: leftover Chinese badge words or obsolete sspai labels still present");
-}
-if (!wallpaper.includes(PILL_WALLPAPER_MATRIX) || !wallpaper.includes(PILL_WALLPAPER_HOME) || !wallpaper.includes(PILL_WALLPAPER_APPSTORE) || !wallpaper.includes("press-pills")) {
-  fail("FAIL here-wallpaper/index.html: missing English Featured in Matrix, Featured on Home, and App Store China Free · Graphics & Design #153 · 2026 two-line press-pills under title");
-}
-if (
-  wallpaper.includes("On sspai") ||
-  wallpaper.includes("Matrix精选") ||
-  wallpaper.includes("首页推荐") ||
-  wallpaper.includes("编辑精选") ||
-  wallpaper.includes("Matrix Featured") ||
-  wallpaper.includes("Home Featured") ||
-  wallpaper.includes(SSPAI_SIDEFY) ||
-  wallpaper.includes(PILL_SIDEFY_APPSTORE) ||
-  wallpaper.includes("Mac Paid #1")
-) {
-  fail("FAIL here-wallpaper/index.html: sspai pills must stay English Featured in Matrix + Featured on Home (no Chinese badges / On sspai / Sidefy URL / Nunc Mac Paid #1 / obsolete Matrix Featured)");
-}
-if (island.includes("sspai.com/post") || island.includes("press-pill") || island.includes("sspai") || island.includes("Mac Paid #1") || island.includes(PILL_SIDEFY_APPSTORE)) {
-  fail("FAIL here-island/index.html: should not include sspai/App Store ranking pills or sspai.com/post");
-}
-// Forbid leftover Chinese badge words site-wide
-for (const page of pages) {
-  const html = htmlByPage[page];
-  for (const bad of ["Matrix精选", "首页推荐", "编辑精选", "On sspai", "Matrix Featured", "Home Featured"]) {
-    if (html.includes(bad)) fail(`FAIL ${page}: leftover badge wording (${bad})`);
+// Product actions, support links and editorial mentions
+const primaryBySlug = {
+  "here-nunc": "https://apps.apple.com/app/id6751482006",
+  "here-wallpaper": "https://apps.apple.com/app/id6789155385",
+  admh: "https://github.com/locusable-studio/ADMH/releases/latest",
+  ginkgo: "https://github.com/locusable-studio/Ginkgo/releases/latest",
+  "here-island": "https://github.com/locusable-studio/HereIsland/releases/latest/download/HereIsland.dmg",
+  "here-button": "https://github.com/locusable-studio/HereButton-Releases/releases/latest/download/HereButton_latest.dmg",
+  "here-trmnl": "https://github.com/locusable-studio/HereTRMNL/releases/latest/download/HereTRMNL.dmg",
+  "here-hackerba": "https://github.com/sha2kyou/HackerBa",
+  "here-links": null,
+  nextto: null,
+};
+for (const [slug, primary] of Object.entries(primaryBySlug)) {
+  const html = htmlByPage[slug + "/index.html"];
+  const overview = html.split('<div class="overview">')[1]?.split('<div class="gallery">')[0] || "";
+  const urls = [...overview.matchAll(/\shref="([^"]+)"/g)].map(match => match[1]);
+  const actions = urls.filter(url => !url.startsWith("https://sspai.com/post/"));
+  if ((primary && actions[0] !== primary) || !actions.length || new Set(actions).size !== actions.length) {
+    fail("FAIL " + slug + ": check primary action and duplicate links");
+  }
+  const resources = overview.match(/<nav class="product-resources"[\s\S]*?<\/nav>/)?.[0] || "";
+  if (html.includes('href="#faq-title"') || overview.includes('href="#data"') ||
+      (resources && !resources.includes("<a ")) || overview.includes('aria-disabled="true"')) {
+    fail("FAIL " + slug + ": remove FAQ shortcuts, empty navigation or disabled links");
+  }
+  const policy = htmlByPage[slug + "/privacy/index.html"];
+  if (policy && (!resources.includes('href="/' + slug + '/privacy/"') || !policy.includes('href="/' + slug + '/"'))) {
+    fail("FAIL " + slug + ": missing privacy or return link");
+  }
+  if (/sspai.com\/post|class="recognition"/.test(overview) && !["here-nunc", "here-wallpaper"].includes(slug)) {
+    fail("FAIL " + slug + ": unexpected press links");
   }
 }
-if (!siteCss.includes(".press-pill__brand") || !siteCss.includes(".press-pill__label") || !siteCss.includes("flex-direction: column")) {
-  fail("FAIL assets/site.css: press-pill must be two-line flex column with brand/label");
+for (const [hero, post, rank] of [
+  [sidefyHero, "102198", "China Mac Paid #1 · 2025"],
+  [wallpaperHero, "114211", "China Free · Graphics & Design #153 · 2026"],
+]) {
+  const press = [...hero.matchAll(/<a href="https:\/\/sspai\.com\/post\/(\d+)"[^>]*>([^<]+)<\/a>/g)];
+  if (press.length !== 2 || !press.every(link => link[1] === post) ||
+      press.map(link => link[2]).join("|") !== "Matrix pick|Homepage feature" || !hero.includes(rank) ||
+      !hero.includes("data-app-store-link") || hero.indexOf('class="recognition"') < hero.indexOf('class="product-resources"')) {
+    fail("FAIL product press or App Store links for sspai post " + post);
+  }
 }
-if (!siteCss.includes("border-radius: 999px")) {
-  fail("FAIL assets/site.css: press-pill must keep capsule border-radius 999px");
+if (/sspai.com\/post|Mac Paid #1|class="recognition"/.test(home)) {
+  fail("FAIL index.html: keep press mentions on product pages");
+}
+for (const page of pages) {
+  if (/href="https:\/\/(?:nextto\.locusable\.com\/|github\.com\/locusable-studio\/HereLinks\/issues)/.test(htmlByPage[page])) {
+    fail("FAIL " + page + ": unavailable product link");
+  }
 }
 
 // --- result ---

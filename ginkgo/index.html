@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" data-app="studio">
+<html lang="en" data-app="ginkgo">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#9b7100">
+  <meta name="theme-color" content="#f6f5f0">
   <title>Ginkgo — E-ink launcher for Xiaomi MiReader</title>
-  <meta name="description" content="An e-ink launcher for the first-generation Xiaomi MiReader (Android 8.1). Ginkgo brings local and WeRead books into one shelf.">
+  <meta name="description" content="A home screen for the original Xiaomi MiReader. Browse Duokan and WeRead together, pick up your last book, or reopen one from the reading calendar.">
   <link rel="canonical" href="https://locusable.com/ginkgo/">
-  <link rel="icon" href="/favicon.ico?v=10" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=10">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=10">
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=10">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="/favicon.ico?v=13" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=13">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=13">
+  <link rel="manifest" href="/site.webmanifest?v=13">
   <meta property="og:title" content="Ginkgo — E-ink launcher for Xiaomi MiReader">
-  <meta property="og:description" content="An e-ink launcher for the first-generation Xiaomi MiReader (Android 8.1). Ginkgo brings local and WeRead books into one shelf.">
+  <meta property="og:description" content="A home screen for the original Xiaomi MiReader. Browse Duokan and WeRead together, pick up your last book, or reopen one from the reading calendar.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://locusable.com/ginkgo/">
   <meta property="og:image" content="https://locusable.com/assets/ginkgo/icon-192.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Ginkgo — E-ink launcher for Xiaomi MiReader">
-  <meta name="twitter:description" content="An e-ink launcher for the first-generation Xiaomi MiReader (Android 8.1). Ginkgo brings local and WeRead books into one shelf.">
-  <link rel="stylesheet" href="/assets/site.css?v=255">
+  <meta name="twitter:description" content="A home screen for the original Xiaomi MiReader. Browse Duokan and WeRead together, pick up your last book, or reopen one from the reading calendar.">
+  <link rel="stylesheet" href="/assets/site.css?v=265">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -29,48 +29,74 @@
       <div class="topbar__inner">
         <a class="brand" href="/">Locusable <span class="brand__studio">Studio</span></a>
         <nav class="nav" aria-label="Studio">
+          <a href="/#work">Work</a>
           <a href="/about/">About</a>
-          <a href="/archive/">Archive</a>
+          <a href="/#archive">Archive</a>
         </nav>
       </div>
     </header>
 
     <main id="main-content" tabindex="-1">
       <section class="product-hero" aria-labelledby="product-title">
-        <img class="product-hero__icon" src="/assets/ginkgo/icon-192.png" width="84" height="84" alt="Ginkgo app icon">
-        <p class="platforms">Android</p>
-        <h1 class="product-title" id="product-title"><em>Ginkgo</em></h1>
-        <p class="unit__subhead">An e-ink launcher for the first-generation Xiaomi MiReader (Android 8.1). Ginkgo brings local and WeRead books into one shelf. Tapping a book opens the original reading app via a deep link.</p>
-        <div class="unit__links">
-          <a href="https://github.com/locusable-studio/Ginkgo/releases/latest" target="_blank" rel="noopener noreferrer">View Releases</a>
-          <a href="https://github.com/locusable-studio/Ginkgo" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        <div class="overview">
+          <img class="product-hero__icon" src="/assets/ginkgo/icon-192.png" width="84" height="84" alt="Ginkgo app icon">
+          <p class="platforms">Xiaomi MiReader · Android 8.1</p>
+          <h1 class="product-title" id="product-title"><em>Ginkgo</em></h1>
+          <p class="unit__subhead">One shelf for local books and WeRead on the original Xiaomi MiReader. Tap a cover and Ginkgo opens the book in Duokan or WeRead.</p>
+          <div class="unit__links">
+            <a href="https://github.com/locusable-studio/Ginkgo/releases/latest" target="_blank" rel="noopener noreferrer">View Releases</a>
+            <a href="https://github.com/locusable-studio/Ginkgo" target="_blank" rel="noopener noreferrer">Source code</a>
+          </div>
+          <nav class="product-resources" aria-label="Ginkgo resources">
+            <a href="https://github.com/locusable-studio/Ginkgo/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+          </nav>
         </div>
-        <p class="preview-label">Home, apps, and bookshelf</p>
-        <div class="unit__media unit__media--phones" role="region" tabindex="0" aria-label="Home, apps, and bookshelf">
-          <figure><img src="/assets/ginkgo/shot-home.png?v=2" width="758" height="1024" alt="Ginkgo home screen"></figure>
-          <figure><img src="/assets/ginkgo/shot-apps.png?v=2" width="758" height="1024" alt="Ginkgo app list"></figure>
-          <figure><img src="/assets/ginkgo/shot-shelf.png?v=2" width="758" height="1024" alt="Ginkgo bookshelf"></figure>
-        </div>
-        <p class="preview-label">Settings, about, and bookshelf wallpaper</p>
-        <div class="unit__media unit__media--phones" role="region" tabindex="0" aria-label="Settings, about, and bookshelf wallpaper">
-          <figure><img loading="lazy" src="/assets/ginkgo/shot-settings.png?v=2" width="758" height="1024" alt="Ginkgo settings"></figure>
-          <figure><img loading="lazy" src="/assets/ginkgo/shot-about.png?v=2" width="758" height="1024" alt="Ginkgo about screen"></figure>
-          <figure><img loading="lazy" src="/assets/ginkgo/shot-wallpaper.png?v=2" width="758" height="1024" alt="Ginkgo bookshelf wallpaper"></figure>
+        <div class="gallery">
+          <p class="preview-label">Home, apps, and bookshelf</p>
+          <div class="unit__media unit__media--phones" role="region" tabindex="0" aria-label="Home, apps, and bookshelf">
+            <figure><img src="/assets/ginkgo/shot-home.png?v=2" width="758" height="1024" alt="Ginkgo home screen"></figure>
+            <figure><img src="/assets/ginkgo/shot-apps.png?v=2" width="758" height="1024" alt="Ginkgo app list"></figure>
+            <figure><img src="/assets/ginkgo/shot-shelf.png?v=2" width="758" height="1024" alt="Ginkgo bookshelf"></figure>
+          </div>
+          <p class="preview-label">Settings, About &amp; wallpaper</p>
+          <div class="unit__media unit__media--phones" role="region" tabindex="0" aria-label="Settings, about, and bookshelf wallpaper">
+            <figure><img loading="lazy" src="/assets/ginkgo/shot-settings.png?v=2" width="758" height="1024" alt="Ginkgo settings"></figure>
+            <figure><img loading="lazy" src="/assets/ginkgo/shot-about.png?v=2" width="758" height="1024" alt="Ginkgo about screen"></figure>
+            <figure><img loading="lazy" src="/assets/ginkgo/shot-wallpaper.png?v=2" width="758" height="1024" alt="Ginkgo bookshelf wallpaper"></figure>
+          </div>
         </div>
       </section>
 
+      <section class="story">
+        <h2 class="label">Reading calendar</h2>
+        <p>You remember reading it last Sunday. You can’t remember the title. Tap Sunday to see the covers and open the book again.</p>
+      </section>
       <div class="detail-feature-grid">
-        <section class="unit" aria-labelledby="local-books-title">
+        <section class="unit" aria-labelledby="resume-title">
           <div class="unit__copy unit__copy--solo">
-            <h2 class="product-title unit__title" id="local-books-title">Duokan</h2>
-            <p class="unit__subhead">Ginkgo shows books from <code>Books/</code> and passes only the book ID to Duokan. After copying new books, open <strong>Duokan Desktop → Bookshelf</strong> to refresh the shelf. Ginkgo may list a new book before Duokan indexes it, but its deep link will not work until the book is indexed.</p>
+            <h2 class="product-title unit__title" id="resume-title">Start with the book you left open</h2>
+            <p class="unit__subhead">Continue Reading puts your most recent book on the home screen. For WeRead books, you can also see the progress and reading time synced from WeRead.</p>
           </div>
         </section>
 
-        <section class="unit" aria-labelledby="weread-title">
+        <section class="unit" aria-labelledby="search-title">
           <div class="unit__copy unit__copy--solo">
-            <h2 class="product-title unit__title" id="weread-title">WeRead</h2>
-            <p class="unit__subhead">Sign in under <strong>Settings → Account → WeRead</strong> in Ginkgo to sync your shelf. Sign in separately in the <strong>WeRead e-ink app</strong> to read. Signing in to one does not sign you in to the other.</p>
+            <h2 class="product-title unit__title" id="search-title">Find a book inside a folder</h2>
+            <p class="unit__subhead">Search by title across the whole shelf. Even a book tucked three folders deep appears alongside the ones in plain sight.</p>
+          </div>
+        </section>
+
+        <section class="unit" aria-labelledby="shelf-title">
+          <div class="unit__copy unit__copy--solo">
+            <h2 class="product-title unit__title" id="shelf-title">Keep a favorite within reach</h2>
+            <p class="unit__subhead">Long-press a cover to pin it or send it to the bottom. A book at the bottom still opens normally, but stays out of Continue Reading and the bookshelf wallpaper.</p>
+          </div>
+        </section>
+
+        <section class="unit" aria-labelledby="history-title">
+          <div class="unit__copy unit__copy--solo">
+            <h2 class="product-title unit__title" id="history-title">See what you opened, day by day</h2>
+            <p class="unit__subhead">Each book counts once per day, however often you open it from Ginkgo. The calendar shows books still on your shelf. It counts titles, not minutes.</p>
           </div>
         </section>
       </div>
@@ -78,18 +104,27 @@
       <section class="product-faq" aria-labelledby="faq-title">
         <h2 class="product-title unit__title" id="faq-title">FAQ</h2>
         <h3>What do I need to run Ginkgo?</h3>
-        <p>A first-generation Xiaomi MiReader running Android 8.1.</p>
+        <p>The first-generation Xiaomi MiReader running Android 8.1. Ginkgo replaces the home screen. The original reading apps still display the text.</p>
         <h3>How do I install Ginkgo?</h3>
-        <p>Install the Ginkgo APK, then select Ginkgo when prompted to choose a launcher.</p>
+        <p>Download the APK from Assets on the latest GitHub release. Install it and select Ginkgo as your launcher when prompted. Ginkgo checks for updates daily, or you can check in Settings → Tools.</p>
+        <h3>Why can I see a local book but not open it?</h3>
+        <p>Copy it to <code>Books/</code> at the root of device storage and grant Ginkgo storage access. Refresh <strong>Duokan Desktop → Bookshelf</strong> so Duokan can index it. Ginkgo passes the book ID to Duokan when you tap the cover.</p>
+        <h3>Why does WeRead ask me to sign in twice?</h3>
+        <p>Scan the QR code in <strong>Settings → Account → WeRead</strong> to sync covers and progress. Sign in separately in the WeRead e-ink app to open the books.</p>
+        <h3>Is WeRead sync official?</h3>
+        <p>No. Sync can stop working or trigger WeRead account restrictions. Ginkgo stores sign-in credentials locally. Signing out under Settings → Account clears those credentials, cached WeRead data, and WeRead opening history in Ginkgo.</p>
       </section>
+      <a class="next" href="/here-nunc/"><span>Next app</span>Nunc ↗</a>
     </main>
 
     <footer class="footer">
+      <div class="contact"><a href="mailto:locusablestudio@gmail.com">locusablestudio@gmail.com</a><a href="#main-content">Back to top ↑</a></div>
+      <div class="wordmark" aria-hidden="true">Locusable<span>.</span></div>
       <div class="footer__inner">
-        <span class="footer__legal">Copyright © 2026 Locusable Studio. All rights reserved. <span class="footer__updated">Last updated December 11, 2026</span></span>
+        <span class="footer__legal">Copyright © 2026 Locusable Studio. All rights reserved. <span class="footer__updated">Last updated December 14, 2026</span></span>
       </div>
     </footer>
   </div>
-  <script src="/assets/site.js?v=71" defer></script>
+  <script src="/assets/site.js?v=73" defer></script>
 </body>
 </html>
