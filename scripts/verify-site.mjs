@@ -107,7 +107,7 @@ const lastUpdatedByPage = {
   "nextto/index.html": "December 14, 2026",
 };
 
-const cssVersion = "266";
+const cssVersion = "268";
 const jsVersion = "73";
 
 const must = [
@@ -1085,9 +1085,9 @@ for (const [hero, post, rank] of [
   [sidefyHero, "102198", "China Mac Paid #1 · 2025"],
   [wallpaperHero, "114211", "China Free · Graphics & Design #153 · 2026"],
 ]) {
-  const press = [...hero.matchAll(/<a href="https:\/\/sspai\.com\/post\/(\d+)"[^>]*>([^<]+)<\/a>/g)];
+  const press = [...hero.matchAll(/<a href="https:\/\/sspai\.com\/post\/(\d+)"[^>]*><span><strong>sspai<\/strong>([^<]+)<\/span><\/a>/g)];
   if (press.length !== 2 || !press.every(link => link[1] === post) ||
-      press.map(link => link[2]).join("|") !== "Matrix pick|Homepage feature" || !hero.includes(rank) ||
+      press.map(link => link[2]).join("|") !== "Matrix Editors’ Pick|Featured on the Homepage" || !hero.includes(rank) ||
       !hero.includes("data-app-store-link") || hero.indexOf('class="recognition"') < hero.indexOf('class="product-resources"')) {
     fail("FAIL product press or App Store links for sspai post " + post);
   }
