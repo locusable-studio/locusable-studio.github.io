@@ -107,7 +107,7 @@ const lastUpdatedByPage = {
   "nextto/index.html": "December 14, 2026",
 };
 
-const cssVersion = "269";
+const cssVersion = "270";
 const jsVersion = "73";
 
 const must = [
@@ -479,7 +479,7 @@ if (!admhSetup.includes("For journaling and chat, ADMH sends relevant text to yo
   fail("FAIL admh/index.html: explain the provider requirement before the download link");
 }
 for (const shot of ["journal", "transcripts", "pages", "film-club", "chat"]) {
-  if (!admhHero.includes('/assets/admh/' + shot + '.png" width="900" height="2000"')) {
+  if (!admhHero.includes('/assets/admh/' + shot + '.png?v=2" width="900" height="2000"')) {
     fail("FAIL admh/index.html: missing 900x2000 screenshot for " + shot);
   }
 }
