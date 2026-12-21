@@ -50,8 +50,13 @@
       forward.disabled = strip.scrollLeft >= end - 1;
     }
     function move(direction) {
-      const step = slides[1].offsetLeft - slides[0].offsetLeft;
-      strip.scrollBy({ left: direction * step });
+      const origin = slides[0].getBoundingClientRect().left;
+      const stops = Array.from(slides, slide => slide.getBoundingClientRect().left - origin);
+      const current = strip.scrollLeft;
+      const target = direction > 0
+        ? stops.find(left => left > current + 1)
+        : stops.reverse().find(left => left < current - 1);
+      if (target !== undefined) strip.scrollTo({ left: target });
     }
     back.onclick = () => move(-1);
     forward.onclick = () => move(1);

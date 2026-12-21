@@ -107,8 +107,8 @@ const lastUpdatedByPage = {
   "nextto/index.html": "December 14, 2026",
 };
 
-const cssVersion = "270";
-const jsVersion = "73";
+const cssVersion = "271";
+const jsVersion = "74";
 
 const must = [
   ["/favicon.ico?v=14", "studio favicon"],
@@ -188,7 +188,7 @@ const flatFaqPages = new Set([
   "nextto/index.html",
 ]);
 
-const studioBackground = "#f6f5f0";
+const studioBackground = "#ffffff";
 
 const read = (page) => fs.readFileSync(path.join(root, page), "utf8");
 const exists = (rel) => fs.existsSync(path.join(root, rel));
@@ -207,8 +207,9 @@ for (const page of pages) {
 
   const navigation = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
   const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] || "";
-  if (!/href="\/about\/"[^>]*>About<\/a>/.test(navigation) || !/href="\/#archive"[^>]*>Archive<\/a>/.test(navigation)) {
-    fail(`FAIL ${page}: top navigation should keep About and Archive`);
+  const links = [...navigation.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  if (links.map(([, href, label]) => `${href} ${label}`).join("|") !== "/#work Work|/#archive Archive|/about/ About") {
+    fail(`FAIL ${page}: expected Work, Archive, About in the top navigation`);
   }
   if (page === "about/index.html" && !navigation.includes('aria-current="page"')) {
     fail(`FAIL ${page}: About should be marked current in the top navigation`);
