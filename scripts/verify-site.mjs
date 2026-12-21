@@ -89,11 +89,11 @@ const pageMeta = {
 const lastUpdatedByPage = {
   "here-button/index.html": "December 14, 2026",
   "here-button/privacy/index.html": "October 20, 2026",
-  "index.html": "December 14, 2026",
+  "index.html": "December 17, 2026",
   "ginkgo/index.html": "December 14, 2026",
-  "admh/index.html": "December 14, 2026",
-  "admh/privacy/index.html": "December 8, 2026",
-  "about/index.html": "December 14, 2026",
+  "admh/index.html": "December 17, 2026",
+  "admh/privacy/index.html": "December 17, 2026",
+  "about/index.html": "December 17, 2026",
   "here-wallpaper/index.html": "December 14, 2026",
   "here-wallpaper/privacy/index.html": "August 23, 2026",
   "here-links/index.html": "December 14, 2026",
@@ -107,7 +107,7 @@ const lastUpdatedByPage = {
   "nextto/index.html": "December 14, 2026",
 };
 
-const cssVersion = "268";
+const cssVersion = "269";
 const jsVersion = "73";
 
 const must = [
@@ -473,8 +473,15 @@ const admhDownloadIndex = admhHero.indexOf('href="https://github.com/locusable-s
 if (admhDownloadIndex < 0) {
   fail("FAIL admh/index.html: download should point to the stable latest release URL");
 }
-if (!admhHero.slice(0, admhDownloadIndex).includes("Setup requires a compatible AI provider, which receives relevant text—not audio—")) {
+const admhSetup = admhHero.slice(0, admhDownloadIndex);
+if (!admhSetup.includes("For journaling and chat, ADMH sends relevant text to your chosen AI provider") ||
+    !admhSetup.includes("Your audio stays on your device")) {
   fail("FAIL admh/index.html: explain the provider requirement before the download link");
+}
+for (const shot of ["journal", "transcripts", "pages", "film-club", "chat"]) {
+  if (!admhHero.includes('/assets/admh/' + shot + '.png" width="900" height="2000"')) {
+    fail("FAIL admh/index.html: missing 900x2000 screenshot for " + shot);
+  }
 }
 if (/coming soon/i.test(admh) || /href="\/admh\/"[^\n]*coming soon/i.test(about)) {
   fail("FAIL ADMH: released app should not be marked Coming soon");
@@ -579,7 +586,7 @@ if (productIconCount(home) !== 4) {
 
 for (const [page, details] of [
   ["ginkgo/index.html", ["Reading calendar", "Continue Reading", "Duokan Desktop", "WeRead e-ink app", "account restrictions"]],
-  ["admh/index.html", ["All-day memory", "Recollections", "OpenAI Responses API", "Token usage", "speaker matching"]],
+  ["admh/index.html", ["Journal", "Transcripts", "Pages", "Chat", "OpenAI Responses API", "Token usage", "speaker matching"]],
   ["here-nunc/index.html", ["Event Wall", "iCloud", "MCP", "Apple Translation", "daily agenda"]],
 ]) {
   for (const detail of details) {
